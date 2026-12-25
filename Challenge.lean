@@ -7,6 +7,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Data.Nat.Sqrt
 
 /-!
 # Symmetric Bernoulli matrices
@@ -185,6 +186,19 @@ noncomputable def avgCols {ι : Type} [Fintype ι] [DecidableEq ι] (T : Test ι
 /-- Expected number of admissible nonzero columns distinct from the old ones. -/
 noncomputable def freshAvg (n : ℕ) : ℝ := avgCols (Fresh (ι := Fin n))
 
+/-- Base-two exponent of the allowed coordinate height. -/
+def heightBits (n : ℕ) : ℕ := n.sqrt / 1048576
+
+/-- Integer height allowed in the small-kernel bound. -/
+def height (n : ℕ) : ℕ := 2 ^ heightBits n
+
+/-- Integer vectors in the real coordinate space. -/
+def realVec {ι : Type} (v : ι → ℤ) : ι → ℝ := fun i => (v i : ℝ)
+
+/-- Existence of a nonzero integer kernel vector bounded coordinatewise by M. -/
+def LowKernel {ι : Type} [Fintype ι] (M : ℕ) (B : Sample ι) : Prop :=
+  ∃ v : ι → ℤ, v ≠ 0 ∧ (∀ i, |v i| ≤ (M : ℤ)) ∧ realVec v ∈ nullSpace B
+
 /-- Contribution of equal or opposite rows, both signs combined. -/
 theorem repeated_asymptotic : Tendsto (fun n => d n / scale n) atTop (𝓝 1) := by
   sorry
@@ -250,6 +264,13 @@ theorem sparse_exp (n : ℕ) :
 theorem main_iff_fresh :
     Tendsto (fun n => p n / scale n) atTop (𝓝 1) ↔
       Tendsto (fun n => freshAvg n / ((n:ℝ)+1)^2) atTop (𝓝 0) := by
+  sorry
+
+/-- Nontrivial kernel vectors of bounded integer height give an
+exponentially negligible contribution. -/
+theorem low_kernel_exp :
+    ∀ᶠ n in atTop, prob (fun B : Sample (Fin n) => ¬TrivialRows B ∧ LowKernel (height n) B)
+      ≤ (9/20 : ℝ)^n + (1/4 : ℝ)^n := by
   sorry
 
 end Bernoulli

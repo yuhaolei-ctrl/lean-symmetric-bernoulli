@@ -14,7 +14,8 @@
     "Bernoulli.weightedAvg_le_twice_short",
     "Bernoulli.main_iff_short",
     "Bernoulli.sparse_exp",
-    "Bernoulli.main_iff_fresh"
+    "Bernoulli.main_iff_fresh",
+    "Bernoulli.low_kernel_exp"
   ],
   "definition_names": [],
   "permitted_axioms": [

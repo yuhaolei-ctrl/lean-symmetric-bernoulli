@@ -58,6 +58,13 @@ singular matrices with no such pair.
   zero-one model. [FreshCount](Bernoulli/FreshCount.lean) deduces the
   equivalent unweighted criterion: the mean number of admissible new
   columns, excluding zero and the old columns, must be $o(n^2)$.
+- [Collision](Bernoulli/Collision.lean) through [AtomSum](Bernoulli/AtomSum.lean)
+  prove an atom sum for two disjoint sets of selected coefficients.
+  [Height](Bernoulli/Height.lean) and [SmallKernel](Bernoulli/SmallKernel.lean)
+  imply that for sufficiently large $n$ the probability of a nontrivial
+  zero-one singularity with an integer kernel vector of nonzero height
+  at most $2^{\lfloor\sqrt n/2^{20}\rfloor}$ is bounded above by
+  $(9/20)^n+(1/4)^n$. Height here is the largest absolute coordinate.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

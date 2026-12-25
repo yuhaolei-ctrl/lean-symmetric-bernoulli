@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.FreshCount
+public import Bernoulli.SmallKernel

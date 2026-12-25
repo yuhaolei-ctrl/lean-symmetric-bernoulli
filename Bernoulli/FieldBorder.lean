@@ -17,7 +17,7 @@ open Matrix Sum Module
 
 variable {K ι : Type} [Field K]
 
-def augment (B : Matrix ι ι K) (y : ι → K) (a : K) : Matrix (Unit ⊕ ι) (Unit ⊕ ι) K :=
+def augment {K : Type} (B : Matrix ι ι K) (y : ι → K) (a : K) : Matrix (Unit ⊕ ι) (Unit ⊕ ι) K :=
   fromBlocks (of fun _ _ => a) (of fun _ i => y i) (of fun i _ => y i) B
 
 variable [Fintype ι] {B : Matrix ι ι K} {y : ι → K} {a : K}

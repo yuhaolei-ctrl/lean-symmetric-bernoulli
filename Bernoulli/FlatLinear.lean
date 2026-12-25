@@ -16,7 +16,7 @@ namespace Bernoulli
 
 open Finset ZMod
 
-variable {q : ℕ} [Fact q.Prime] {ι : Type} [Fintype ι] [DecidableEq ι]
+variable {q : ℕ} [NeZero q] {ι : Type} [Fintype ι] [DecidableEq ι]
 
 theorem char_mean_re (x : ZMod q) :
     mean (fun r : ZMod q => (stdAddChar (r*x)).re) = ind (x = 0) := by

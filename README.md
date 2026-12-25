@@ -152,6 +152,15 @@ singular matrices with no such pair.
   $\Pr(\operatorname{corank}_{\mathbb F_q}(B+T)\ge r)
   \le (q-1)^{-r}+(1+5n)2^{-k}$ for every fixed symmetric shift $T$
   and every $r$ under the hypotheses of `prime_tail`.
+- [SmallDouble](Bernoulli/SmallDouble.lean) proves the subgroup
+  alternative for small difference sets. [CyclicLayer](Bernoulli/CyclicLayer.lean)
+  and [ProductCost](Bernoulli/ProductCost.lean) control the two kernel
+  counts at a product modulus, with no coprimality assumption.
+  [ProductSpan](Bernoulli/ProductSpan.lean), [ProductPeak](Bernoulli/ProductPeak.lean)
+  and [ProductUniform](Bernoulli/ProductUniform.lean) give inverse quadratic
+  form probabilities modulo $pq$ within $4\cdot 2^{-k}$ of
+  $\Pr(E)/(pq)$ for any event $E$ on cores invertible modulo $pq$,
+  under `PairRange`. The two primes may coincide.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

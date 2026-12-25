@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 
 /-!
-# Uniformity of inverse quadratic forms over prime fields
+# Uniformity of inverse quadratic forms over cyclic rings
 
 The tested event on the core is arbitrary. In particular it may
 depend on the entire matrix over the integers.
@@ -17,16 +17,30 @@ namespace Bernoulli
 
 open Matrix Finset
 
-variable {ι : Type} [Fintype ι] [DecidableEq ι] {q m k : ℕ} [Fact q.Prime]
+variable {ι : Type} [Fintype ι] [DecidableEq ι] {q k : ℕ} [NeZero q]
 
 noncomputable def modQuad (B : Matrix ι ι (ZMod q)) (t : ι → ZMod q)
     (x : ι → Bool) : ZMod q :=
   (wordVec (ZMod q) x + t) ⬝ᵥ B⁻¹ *ᵥ (wordVec (ZMod q) x + t)
 
-theorem quad_pair_uniform (h : FieldRange q m) (T : Matrix ι ι (ZMod q)) (hs : Tᵀ = T)
-    (t : ι → ZMod q) (S : Finset ι) (u v : S → Bool) (hne : u ≠ v)
+omit [DecidableEq ι] in
+theorem equal_quad_unit {K : Type} [CommRing K] {H : Matrix ι ι K}
+    (hs : Hᵀ = H) {e : K} (he : e * 2 = 1)
+    {x y t z : ι → K} (hd : x - y = z)
+    (hq : (x+t) ⬝ᵥ H *ᵥ (x+t) = (y+t) ⬝ᵥ H *ᵥ (y+t)) :
+    x ⬝ᵥ H *ᵥ z = e * (z ⬝ᵥ H *ᵥ z) - t ⬝ᵥ H *ᵥ z := by
+  have hz : y + t = (x+t) - z := by rw [← hd]; abel
+  have hc : z ⬝ᵥ H *ᵥ (x+t) = (x+t) ⬝ᵥ H *ᵥ z := by
+    nth_rw 1 [← hs]
+    exact dotProduct_transpose_mulVec H z (x+t)
+  rw [hz,mulVec_sub,sub_dotProduct,dotProduct_sub,dotProduct_sub,hc] at hq
+  have h2 : ((2:K) * ((x+t) ⬝ᵥ H *ᵥ z)) = z ⬝ᵥ H *ᵥ z := by linear_combination hq
+  rw [eq_sub_iff_add_eq,← add_dotProduct,← h2,← mul_assoc,he,one_mul]
+
+theorem quad_pair_uniform (h : IsUnit (2:ZMod q)) (T : Matrix ι ι (ZMod q)) (hs : Tᵀ = T)
+    (t : ι → ZMod q) (S : Finset ι) (u v : S → Bool) (hne : wordDiff (ZMod q) S u v ≠ 0)
     (hk : (#S+k) * smoothPower ≤ Fintype.card ι) (A : Sample ι)
-    {E : Prop} (hE : E → (binary (ZMod q) A + T).det ≠ 0) :
+    {E : Prop} (hE : E → IsUnit (binary (ZMod q) A + T).det) :
     prob (fun x : RestBits S => E ∧
       modQuad (binary (ZMod q) A + T) t (joinBits S (x,u)) =
       modQuad (binary (ZMod q) A + T) t (joinBits S (x,v))) ≤
@@ -49,29 +63,31 @@ theorem quad_pair_uniform (h : FieldRange q m) (T : Matrix ι ι (ZMod q)) (hs :
     let w := D⁻¹ *ᵥ z
     have hw : D *ᵥ w = z := by
       unfold w
-      rw [mulVec_mulVec,mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr (hE he)),one_mulVec]
+      rw [mulVec_mulVec,mul_nonsing_inv _ (hE he),one_mulVec]
     have hne' : w ≠ 0 := by
       intro h0
       rw [h0,mulVec_zero] at hw
-      exact wordDiff_ne S hne hw.symm
+      exact hne hw.symm
     have hn : ¬ Resonant w := fun hw' => hr ⟨w,hne',hw',hw⟩
-    let b := (z ⬝ᵥ w) / 2 - t ⬝ᵥ w
+    obtain ⟨e,he'⟩ : ∃ e : ZMod q, e * 2 = 1 := ⟨_,ZMod.inv_mul_of_unit 2 h⟩
+    let b := e * (z ⬝ᵥ w) - t ⬝ᵥ w
     refine le_trans ?_ (sub_le_iff_le_add'.mp (abs_le.mp (linear_slice_uniform hn S hk u b)).2)
-    exact prob_mono fun x hx => equal_quad_linear (H := D⁻¹) (t := t)
-      (by rw [transpose_nonsing_inv,hD]) h.two_ne (wordDiff_eq S x u v) hx.2
+    exact prob_mono fun x hx => equal_quad_unit (H := D⁻¹) (t := t)
+      (by rw [transpose_nonsing_inv,hD]) he' (wordDiff_eq S x u v) hx.2
   · rw [prob_of_empty (fun _ e => he e.1)]
     exact add_nonneg (div_nonneg (ind_nonneg _) (by positivity))
       (add_nonneg (ind_nonneg _) (by positivity))
 
-theorem shifted_quad_variance (h : FieldRange q m) (hq : 65536 ≤ q)
-    (hn : 2 * seedSize (3*m) ≤ Fintype.card ι / 128)
+theorem cyclic_quad_variance (h : IsUnit (2:ZMod q))
     (hk : (2*k+2*k) * smoothPower ≤ Fintype.card ι)
     (T : Matrix ι ι (ZMod q)) (hs : Tᵀ = T) (t : ι → ZMod q) (a : ZMod q)
-    (E : Sample ι → Prop) (hE : ∀ A, E A → (binary (ZMod q) A + T).det ≠ 0) :
+    (E : Sample ι → Prop) (hE : ∀ A, E A → IsUnit (binary (ZMod q) A + T).det)
+    {δ : ℝ} (hδ : 0 ≤ δ)
+    (hb : ∀ (S : Finset ι) (u v : S → Bool), u ≠ v →
+      wordDiff (ZMod q) S u v ≠ 0 ∧ prob (ResonantSolution T (wordDiff (ZMod q) S u v)) ≤ δ) :
     (prob (fun p : Sample ι × (ι → Bool) =>
       E p.1 ∧ modQuad (binary (ZMod q) p.1 + T) t p.2 = a) - prob E / (q:ℝ))^2 ≤
-      1 / (2:ℝ)^(2*k) + ((q:ℝ) * ((3/5:ℝ)^Fintype.card ι + (1/4:ℝ)^Fintype.card ι) +
-        (1/2:ℝ)^(2*k)) := by
+      1 / (2:ℝ)^(2*k) + (δ + (1/2:ℝ)^(2*k)) := by
   have hle := (Nat.le_mul_of_pos_right _ smoothPower_pos).trans hk
   obtain ⟨S,_,hS⟩ := exists_subset_card_eq
     (show 2*k ≤ #(univ : Finset ι) by rw [card_univ]; omega)
@@ -89,9 +105,22 @@ theorem shifted_quad_variance (h : FieldRange q m) (hq : 65536 ≤ q)
   apply centered_decouple_bound Q f a (by positivity)
   intro u v huv
   rw [hQ,hq',prob_prod (fun A x => E A ∧ f (A,x) u = f (A,x) v)]
-  refine (mean_mono (fun A => quad_pair_uniform h T hs t S u v huv
+  refine (mean_mono (fun A => quad_pair_uniform h T hs t S u v (hb S u v huv).1
     (k := 2*k) (by rw [hS]; exact hk) A (hE A))).trans ?_
   rw [mean_add,mean_add,mean_div,mean_const,← prob_eq_mean,← prob_eq_mean]
-  exact add_le_add le_rfl (add_le_add (resonant_solution_bound h hq hn T _) le_rfl)
+  exact add_le_add le_rfl (add_le_add (hb S u v huv).2 le_rfl)
+
+theorem shifted_quad_variance {q m : ℕ} [Fact q.Prime] (h : FieldRange q m) (hq : 65536 ≤ q)
+    (hn : 2 * seedSize (3*m) ≤ Fintype.card ι / 128)
+    (hk : (2*k+2*k) * smoothPower ≤ Fintype.card ι)
+    (T : Matrix ι ι (ZMod q)) (hs : Tᵀ = T) (t : ι → ZMod q) (a : ZMod q)
+    (E : Sample ι → Prop) (hE : ∀ A, E A → (binary (ZMod q) A + T).det ≠ 0) :
+    (prob (fun p : Sample ι × (ι → Bool) =>
+      E p.1 ∧ modQuad (binary (ZMod q) p.1 + T) t p.2 = a) - prob E / (q:ℝ))^2 ≤
+      1 / (2:ℝ)^(2*k) + ((q:ℝ) * ((3/5:ℝ)^Fintype.card ι + (1/4:ℝ)^Fintype.card ι) +
+        (1/2:ℝ)^(2*k)) := by
+  exact cyclic_quad_variance (isUnit_iff_ne_zero.mpr h.two_ne) hk T hs t a E
+    (fun A he => isUnit_iff_ne_zero.mpr (hE A he)) (by positivity)
+    (fun S _ _ huv => ⟨wordDiff_ne S huv,resonant_solution_bound h hq hn T _⟩)
 
 end Bernoulli

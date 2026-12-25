@@ -17,7 +17,7 @@ namespace Bernoulli
 
 open Finset Matrix Sum
 
-variable {q : ℕ} [Fact q.Prime] {ι : Type} [Fintype ι] [DecidableEq ι]
+variable {q : ℕ} [NeZero q] {ι : Type} [Fintype ι] [DecidableEq ι]
 
 def rectTest (x y : ι → ZMod q) (s : ι × ι → ZMod q) : ι ⊕ ι → ZMod q :=
   Sum.elim (fun i => ∑ j, s (i,j) * y j) (fun j => ∑ i, s (i,j) * x i)
@@ -25,7 +25,7 @@ def rectTest (x y : ι → ZMod q) (s : ι × ι → ZMod q) : ι ⊕ ι → ZMo
 def rectDual (x y : ι → ZMod q) (v : ι ⊕ ι → ZMod q) : ι × ι → ZMod q :=
   fun p => v (inl p.1) * y p.2 + v (inr p.2) * x p.1
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [NeZero q] in
 theorem rect_phase (x y : ι → ZMod q) (v : ι ⊕ ι → ZMod q) (s : ι × ι → ZMod q) :
     v ⬝ᵥ rectTest x y s = ∑ p, rectDual x y v p * s p := by
   rw [dotProduct,Fintype.sum_sum_type,Fintype.sum_prod_type]
@@ -39,7 +39,7 @@ theorem rect_phase (x y : ι → ZMod q) (v : ι ⊕ ι → ZMod q) (s : ι × �
     intro i _
     exact sum_congr rfl fun j _ => by ring
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [NeZero q] in
 theorem rectTest_eq (x y : ι → ZMod q) (s : ι × ι → ZMod q) (a b : ι → ZMod q) :
     rectTest x y s = Sum.elim a b ↔
     (∀ i, ∑ j, s (i,j) * y j = a i) ∧ (∀ j, ∑ i, s (i,j) * x i = b j) := by
@@ -72,12 +72,13 @@ theorem rect_bound (x y a b : ι → ZMod q) :
   intro s
   exact (rectTest_eq x y (fieldBit ∘ s) a b).symm
 
+omit [NeZero q] in
 /-- A bit row times an integer coefficient, reduced modulo q. -/
 theorem pick_mod (t : ℤ) (b : Bool) :
     ((pick t b : ℤ) : ZMod q) = fieldBit b * (t : ZMod q) := by
   cases b <;> simp [fieldBit]
 
-theorem int_rect_bound (q : ℕ) [Fact q.Prime] (x y a b : ι → ℤ) :
+theorem int_rect_bound (q : ℕ) [NeZero q] (x y a b : ι → ℤ) :
     prob (fun s : ι × ι → Bool =>
       (∀ i, ∑ j, pick (y j) (s (i,j)) = a i) ∧
       (∀ j, ∑ i, pick (x i) (s (i,j)) = b j)) ≤

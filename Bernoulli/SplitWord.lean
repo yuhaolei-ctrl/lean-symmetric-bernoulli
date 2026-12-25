@@ -15,16 +15,16 @@ open Finset Matrix
 
 variable {ι K : Type} [Field K]
 
-def wordVec (K : Type) [Field K] (x : ι → Bool) : ι → K := fun i => pick 1 (x i)
+def wordVec (K : Type) [Ring K] (x : ι → Bool) : ι → K := fun i => pick 1 (x i)
 
-@[simp] theorem wordVec_apply (x : ι → Bool) (i : ι) :
+@[simp] theorem wordVec_apply {K : Type} [Ring K] (x : ι → Bool) (i : ι) :
     wordVec K x i = pick 1 (x i) := rfl
 
 theorem wordVec_inj : Function.Injective (wordVec K (ι := ι)) := by
   intro x y h
   exact funext fun i => pick_injective (one_ne_zero : (1:K) ≠ 0) (congrFun h i)
 
-theorem word_dot [Fintype ι] (v : ι → K) (x : ι → Bool) :
+theorem word_dot {K : Type} [Ring K] [Fintype ι] (v : ι → K) (x : ι → Bool) :
     wordVec K x ⬝ᵥ v = walk v univ x := by
   apply sum_congr rfl
   intro i _
@@ -40,10 +40,10 @@ def joinBits (S : Finset ι) : (RestBits S × (S → Bool)) ≃ (ι → Bool) :=
 theorem join_apply (S : Finset ι) (x : RestBits S) (u : S → Bool) (i : ι) :
     joinBits S (x,u) i = if h : i ∈ S then u ⟨i,h⟩ else x ⟨i,h⟩ := rfl
 
-def wordDiff (K : Type) [Field K] (S : Finset ι) (u v : S → Bool) : ι → K :=
+def wordDiff (K : Type) [Ring K] (S : Finset ι) (u v : S → Bool) : ι → K :=
   wordVec K (joinBits S (fun _ => false,u)) - wordVec K (joinBits S (fun _ => false,v))
 
-theorem wordDiff_eq (S : Finset ι) (x : RestBits S) (u v : S → Bool) :
+theorem wordDiff_eq {K : Type} [Ring K] (S : Finset ι) (x : RestBits S) (u v : S → Bool) :
     wordVec K (joinBits S (x,u)) - wordVec K (joinBits S (x,v)) = wordDiff K S u v := by
   funext i
   by_cases h : i ∈ S <;> simp [wordDiff,join_apply,h]

@@ -13,12 +13,13 @@ namespace Bernoulli
 
 open Finset
 
-variable {q : ℕ} [Fact q.Prime] {ι : Type} [DecidableEq ι] {I J L R : Finset ι}
+section
+variable {q : ℕ} [NeZero q] {ι : Type} [DecidableEq ι] {I J L R : Finset ι}
 
 def modAddress (e : I ≃ J) (v : ι → ZMod q) : Address q I :=
   (fun i => v i.val, fun i => v (e i).val)
 
-omit [Fact q.Prime] in
+omit [NeZero q] in
 theorem mod_fixed_address (e : I ≃ J) {v w : ι → ZMod q}
     (he : modAddress e v = modAddress e w) :
     ∀ i ∈ I ∪ J, v i = w i := by
@@ -56,9 +57,9 @@ theorem mod_charge_fiber (V : Finset (ι → ZMod q)) (z : (ι → ZMod q) → �
     (e : I ≃ J) (hd : Disjoint I J) (hl : L ⊆ I) (hr : R ⊆ J)
     (hn : Fintype.card ι ≤ 2 * #((I ∪ J)ᶜ)) (p : Address q I) (ha : ∀ v ∈ V, modAddress e v = p)
     (hu : Controlled V) (hs : ∀ v ∈ V, Selected L R v)
-    (h0 : ∀ v ∈ V, ∃ i ∉ I ∪ J, v i ≠ 0) :
+    (h0 : ∀ v ∈ V, OutsideSpan (I ∪ J) v) :
     ∑ v ∈ V, prob (Equations v (z v)) ≤
-      (1/1024:ℝ)^#((I ∪ J)ᶜ) * addressCost p := by
+      (1/64:ℝ)^#((I ∪ J)ᶜ) * addressCost p := by
   have hc : 0 ≤ addressCost p := prob_nonneg _
   rcases V.eq_empty_or_nonempty with he|⟨w,hw⟩
   · rw [he,sum_empty]
@@ -86,14 +87,18 @@ theorem mod_charge_fiber (V : Finset (ι → ZMod q)) (z : (ι → ZMod q) → �
         exact controlled_fiber V hu (hl.trans subset_union_left) hn he
           (fun v hv i hi => (hs' v hv i hi).1) hw (h0 w hw)
 
-theorem mod_charge_selection {m l : ℕ} (h : FieldRange q m) (hn : 4*l ≤ Fintype.card ι)
-    (hk : 40000*m ≤ l)
+/-- The cost of the inner square at a given modulus. -/
+def Costed (q l : ℕ) [NeZero q] : Prop :=
+  ∀ (κ : Type) [Fintype κ] [DecidableEq κ], Fintype.card κ = l →
+    ∑ p : (κ → ZMod q) × (κ → ZMod q), bothCost p.1 p.2 ≤ 2 * 4^l
+
+theorem mod_charge_selection {l : ℕ} (h : Costed q l) (hn : 4*l ≤ Fintype.card ι)
     (V : Finset (ι → ZMod q)) (z : (ι → ZMod q) → ι → ZMod q)
     (hd : Disjoint L R) (hl : #L ≤ l) (hr : #R ≤ l)
     (hu : Controlled V) (hs : ∀ v ∈ V, Selected L R v)
-    (h0 : ∀ v ∈ V, Outside (2*l) v) :
+    (h0 : ∀ v ∈ V, Wide (2*l) v) :
     ∑ v ∈ V, prob (Equations v (z v)) ≤
-      (1/1024:ℝ)^(Fintype.card ι-2*l) * (2 * 4^l) := by
+      (1/64:ℝ)^(Fintype.card ι-2*l) * (2 * 4^l) := by
   classical
   obtain ⟨I,J,hL,hR,hIJ,hi,hj⟩ := pad_disjoint (l := l) (by omega) hd hl hr
   have hsize : #(I ∪ J) = 2*l := by rw [card_union_of_disjoint hIJ,hi,hj,two_mul]
@@ -101,7 +106,7 @@ theorem mod_charge_selection {m l : ℕ} (h : FieldRange q m) (hn : 4*l ≤ Fint
   let e : I ≃ J := Fintype.equivOfCardEq (by simp [hi,hj])
   rw [← sum_fiberwise V (modAddress e)]
   calc
-    _ ≤ ∑ p : Address q I, (1/1024:ℝ)^#((I ∪ J)ᶜ) * addressCost p := by
+    _ ≤ ∑ p : Address q I, (1/64:ℝ)^#((I ∪ J)ᶜ) * addressCost p := by
       apply sum_le_sum
       intro p _
       refine mod_charge_fiber _ z e hIJ hL hR (by rw [card_compl,hsize]; omega) p (fun _ hv => (mem_filter.mp hv).2)
@@ -110,17 +115,15 @@ theorem mod_charge_selection {m l : ℕ} (h : FieldRange q m) (hn : 4*l ≤ Fint
     _ ≤ _ := by
       rw [← mul_sum,card_compl,hsize]
       apply mul_le_mul_of_nonneg_left _ (by positivity)
-      have he := both_sum_bound (ι := I) h (hk.trans hsize'.ge)
-      rw [hsize'] at he
-      exact he
+      exact h I hsize'
 
-theorem mod_charged_sum {ι : Type} [Fintype ι] [DecidableEq ι] {q m k : ℕ}
-    [Fact q.Prime] (h : FieldRange q m) (hn : 4*k ≤ Fintype.card ι) (hk : 40000*m ≤ k)
+theorem mod_charged_sum {ι : Type} [Fintype ι] [DecidableEq ι] {q k : ℕ}
+    [NeZero q] (h : Costed q k) (hn : 4*k ≤ Fintype.card ι)
     (V : Finset (ι → ZMod q)) (z : (ι → ZMod q) → ι → ZMod q)
     (hu : Controlled V) (hc : ∀ v ∈ V, rate^k < collision (walk v univ))
-    (h0 : ∀ v ∈ V, Outside (2*k) v) :
+    (h0 : ∀ v ∈ V, Wide (2*k) v) :
     ∑ v ∈ V, prob (Equations v (z v)) ≤
-      (4:ℝ)^Fintype.card ι * ((1/1024:ℝ)^(Fintype.card ι-2*k) * (2 * 4^k)) := by
+      (4:ℝ)^Fintype.card ι * ((1/64:ℝ)^(Fintype.card ι-2*k) * (2 * 4^k)) := by
   classical
   let R := fun (p : Finset ι × Finset ι) (v : ι → ZMod q) =>
     #p.1 < k ∧ #p.2 < k ∧ Disjoint p.1 p.2 ∧ Selected p.1 p.2 v
@@ -135,7 +138,7 @@ theorem mod_charged_sum {ι : Type} [Fintype ι] [DecidableEq ι] {q m k : ℕ}
     exact ⟨(I,J),mem_univ _,hi,hj,hd,hs⟩
   rintro ⟨I,J⟩ _
   by_cases e : #I < k ∧ #J < k ∧ Disjoint I J
-  · exact mod_charge_selection h hn hk _ z e.2.2 e.1.le e.2.1.le
+  · exact mod_charge_selection h hn _ z e.2.2 e.1.le e.2.1.le
       (hu.subset (filter_subset _ _)) (fun _ hv => (mem_filter.mp hv).2.2.2.2)
       (fun _ hv => h0 _ (mem_filter.mp hv).1)
   · have hx : V.filter (R (I,J)) = ∅ := by
@@ -145,6 +148,29 @@ theorem mod_charged_sum {ι : Type} [Fintype ι] [DecidableEq ι] {q m k : ℕ}
       exact e ⟨h1,h2,h3⟩
     rw [hx,sum_empty]
     positivity
+
+end
+
+theorem cyclic_cost {k n : ℕ} (hk : 0 < k) (hn : 12*k ≤ n) :
+    (4:ℝ)^n * ((1/64:ℝ)^(n-2*k) * (2 * 4^k)) ≤ (1/4:ℝ)^n := by
+  have h1 : (1/64:ℝ)^(n-2*k) ≤ (1/32:ℝ)^n := by
+    rw [show (1/64:ℝ) = (1/2)^6 by norm_num,show (1/32:ℝ) = (1/2)^5 by norm_num,
+      ← pow_mul,← pow_mul]
+    exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+  have h2 : 2 * (4:ℝ)^k ≤ 2^n := by
+    rw [show (4:ℝ) = 2^2 by norm_num,← pow_mul,mul_comm,← pow_succ]
+    exact pow_le_pow_right₀ (by norm_num) (by omega)
+  refine (mul_le_mul_of_nonneg_left (mul_le_mul h1 h2 (by positivity) (by positivity))
+    (by positivity : 0 ≤ (4:ℝ)^n)).trans_eq ?_
+  rw [← mul_pow,← mul_pow]
+  norm_num
+
+variable {q : ℕ} [Fact q.Prime] {ι : Type} [Fintype ι] [DecidableEq ι]
+
+theorem field_costed {m l : ℕ} (h : FieldRange q m) (hk : 40000*m ≤ l) : Costed q l := by
+  intro κ _ _ he
+  subst l
+  exact both_sum_bound h hk
 
 /-- The probability that two independent bit sums agree is large. -/
 def Rich (m : ℕ) (v : ι → ZMod q) : Prop :=
@@ -173,8 +199,8 @@ theorem rich_atom_sum {m : ℕ} (h : FieldRange q m)
     ∑ v ∈ V, prob (Equations v (z v)) ≤ (1/4:ℝ)^Fintype.card ι := by
   have hk : 40000*m ≤ seedSize m := by unfold seedSize batch; omega
   have hm := h.1
-  exact (mod_charged_sum h (by omega) hk V z (fun _ hw _ _ _ => Or.inl fun _ ha => (hv _ (hw ha)).nonsaturated h)
-    (fun _ ha => (hv _ ha).large) (fun v ha S hS => hs v ha S (hS.trans hn))).trans
-      (charged_cost (by omega) (by omega))
+  exact (mod_charged_sum (field_costed h hk) (by omega) V z (fun _ hw _ _ _ => Or.inl fun _ ha => (hv _ (hw ha)).nonsaturated h)
+    (fun _ ha => (hv _ ha).large) (fun v ha S hS => wide_of_outside (hs v ha) S (hS.trans hn))).trans
+      (cyclic_cost (by omega) (by omega))
 
 end Bernoulli

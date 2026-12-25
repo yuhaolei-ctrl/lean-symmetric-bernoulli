@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.PrimeTail
+public import Bernoulli.ProductUniform

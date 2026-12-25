@@ -17,7 +17,7 @@ namespace Bernoulli
 
 open Finset
 
-variable {ι : Type} [Fintype ι] [DecidableEq ι] {q m : ℕ} [Fact q.Prime]
+variable {ι : Type} [Fintype ι] [DecidableEq ι] {q m : ℕ} [NeZero q]
 
 theorem controlled_product (f : ZMod q → ℝ) (h0 : ∀ x, 0 ≤ f x) (h1 : ∀ x, f x ≤ 1)
     (ha : ∑ x, f x ≤ (q:ℝ)/8192) (V : Finset (ι → ZMod q))
@@ -61,22 +61,37 @@ theorem controlled_product (f : ZMod q → ℝ) (h0 : ∀ x, 0 ≤ f x) (h1 : �
   exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (by norm_num) (by norm_num) hn)
     (by positivity)
 
-theorem field_rich (h : FieldRange q m) (v : ι → ZMod q) : Rich (3*m) v := by
+theorem cyclic_collision (hq : q ≤ 2^(2*m)) (v : ι → ZMod q) :
+    rate ^ seedSize m < collision (walk v univ) := by
   have hc := collision_card (walk v univ) (s := univ) (fun _ => mem_univ _)
   rw [card_univ,ZMod.card] at hc
-  rw [Rich,div_pow,one_pow,div_le_iff₀ (by positivity),mul_comm]
-  have he : q ≤ 2^(2*(3*m)) := h.2.2.trans (Nat.pow_le_pow_right (by decide) (by omega))
-  exact hc.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast he) (collision_nonneg _))
+  have hv : (1/2:ℝ)^(2*m) ≤ collision (walk v univ) := by
+    rw [div_pow,one_pow,div_le_iff₀ (by positivity),mul_comm]
+    exact hc.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hq) (collision_nonneg _))
+  rw [seedSize,pow_mul]
+  refine lt_of_le_of_lt (pow_le_pow_left₀ (pow_nonneg rate_pos.le _) rate_batch _) ?_
+  refine lt_of_lt_of_le ?_ hv
+  rw [pow_add]
+  exact mul_lt_of_lt_one_right (by positivity) (by norm_num)
 
-theorem controlled_atom_sum (h : FieldRange q m)
+theorem cyclic_atom_sum (h : Costed q (seedSize m)) (hq : q ≤ 2^(2*m))
+    (hn : 2 * seedSize m ≤ Fintype.card ι / 128)
+    (V : Finset (ι → ZMod q)) (z : (ι → ZMod q) → ι → ZMod q)
+    (hv : Controlled V) (hs : ∀ v ∈ V, Wide (Fintype.card ι / 128) v) :
+    ∑ v ∈ V, prob (Equations v (z v)) ≤ (1/4:ℝ)^Fintype.card ι := by
+  have hk : 0 < seedSize m := by unfold seedSize batch; omega
+  exact (mod_charged_sum h (by omega) V z hv
+    (fun _ _ => cyclic_collision hq _) (fun v ha S hS => hs v ha S (hS.trans hn))).trans
+      (cyclic_cost (by omega) (by omega))
+
+theorem controlled_atom_sum {q : ℕ} [Fact q.Prime] (h : FieldRange q m)
     (hn : 2 * seedSize (3*m) ≤ Fintype.card ι / 128)
     (V : Finset (ι → ZMod q)) (z : (ι → ZMod q) → ι → ZMod q)
     (hv : Controlled V) (hs : ∀ v ∈ V, Outside (Fintype.card ι / 128) v) :
     ∑ v ∈ V, prob (Equations v (z v)) ≤ (1/4:ℝ)^Fintype.card ι := by
   have hk : 40000*m ≤ seedSize (3*m) := by unfold seedSize batch; omega
-  have hm := h.1
-  exact (mod_charged_sum h (by omega) hk V z hv
-    (fun _ _ => (field_rich h _).large) (fun v ha S hS => hs v ha S (hS.trans hn))).trans
-      (charged_cost (by omega) (by omega))
+  exact cyclic_atom_sum (field_costed h hk)
+    (h.2.2.trans (Nat.pow_le_pow_right (by decide) (by omega))) hn V z hv
+    (fun v ha => wide_of_outside (hs v ha))
 
 end Bernoulli

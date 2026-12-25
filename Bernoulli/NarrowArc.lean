@@ -6,10 +6,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
-# Uniform bounds on a narrow arc of the prime field
+# Uniform bounds on a narrow arc in a cyclic group
 
 Iterated doubling bounds the number of frequencies with multiplier
-extremely close to one. All thresholds are independent of the prime.
+extremely close to one. All thresholds are independent of the modulus.
 -/
 
 @[expose] public section
@@ -19,9 +19,9 @@ namespace Bernoulli
 open Finset ZMod Filter Topology
 open scoped Pointwise
 
-variable {q : ℕ} [Fact q.Prime]
+variable {q : ℕ} [NeZero q]
 
-noncomputable def arc (q : ℕ) [Fact q.Prime] (k : ℕ) : Finset (ZMod q) :=
+noncomputable def arc (q : ℕ) [NeZero q] (k : ℕ) : Finset (ZMod q) :=
   univ.filter fun t => (1 - fast t) * 4^k ≤ 1/32
 
 @[simp] theorem mem_arc {x : ZMod q} {k : ℕ} :
@@ -40,38 +40,62 @@ theorem arc_preferred (k : ℕ) : arc q k ⊆ preferred q := by
   unfold fast multiplier at ht
   linarith
 
-theorem arc_double (k : ℕ) : arc q (k+1) + arc q (k+1) ⊆ arc q k := by
+theorem arc_sub (k : ℕ) : arc q (k+1) - arc q (k+1) ⊆ arc q k := by
   intro z hz
-  obtain ⟨x,hx,y,hy,rfl⟩ := mem_add.mp hz
+  obtain ⟨x,hx,y,hy,rfl⟩ := mem_sub.mp hz
   rw [mem_arc,pow_succ] at hx hy
-  have e := mul_le_mul_of_nonneg_right (char_add_bound x y) (show (0:ℝ) ≤ 4^k by positivity)
+  have e := mul_le_mul_of_nonneg_right (char_add_bound x (-y)) (show (0:ℝ) ≤ 4^k by positivity)
+  rw [← sub_eq_add_neg,char_neg_conj,Complex.conj_re] at e
   rw [mem_arc]
   unfold fast multiplier at hx hy ⊢
   linarith only [e,hx,hy]
 
-theorem arc_small (k : ℕ) : 2^k * (#(arc q k) - 1) ≤ q := by
+theorem preferred_closed {D : Finset (ZMod q)} (hd : D ⊆ preferred q)
+    (hc : ∀ x ∈ D, ∀ y ∈ D, x-y ∈ D) {x : ZMod q} (hx : x ∈ D) : x = 0 := by
+  by_contra h
+  have hl (r : ZMod q) : 3/4 ≤ (stdAddChar (r*x)).re := by
+    have he := contains_multiples hc hx r.val
+    rw [nsmul_eq_mul,ZMod.natCast_zmod_val] at he
+    exact (mem_preferred.mp (hd he)).le
+  have he := mean_mono hl
+  rw [mean_const,← cmean_re (fun r => stdAddChar (r*x)),char_mean,Complex.ofReal_re,
+    ind_of_false h] at he
+  norm_num at he
+
+theorem arc_small (k : ℕ) :
+    #(arc q k) ≤ 1 ∨ (3/2:ℝ)^k * #(arc q k) ≤ q := by
   induction k with
   | zero =>
     have he := card_le_univ (arc q 0)
     rw [ZMod.card] at he
-    omega
+    right
+    rw [pow_zero,one_mul]
+    exact_mod_cast he
   | succ k ih =>
-    have hq := (Fact.out : q.Prime).one_lt
-    have hg := ZMod.cauchy_davenport (Fact.out : q.Prime) (arc_nonempty (q := q) (k+1))
-      (arc_nonempty (k+1))
-    have h := hg.trans (card_le_card (arc_double k))
-    have he := card_le_card (arc_preferred (q := q) k)
-    have hp := preferred_small (Fact.out : q.Prime)
+    have hz : (0:ZMod q) ∈ arc q (k+1) := by simp [fast,multiplier]
+    have hs := subset_sub_self hz
+    have hu := arc_sub (q := q) k
+    rcases ih with h|h
+    · exact Or.inl ((card_le_card (hs.trans hu)).trans h)
+    by_cases hg : 2 * #(arc q (k+1) - arc q (k+1)) < 3 * #(arc q (k+1))
+    · have h0 (x) (hx : x ∈ arc q (k+1)) : x = 0 :=
+        preferred_closed (hu.trans (arc_preferred k)) (fun _ ha _ hb => sub_closed hg ha hb) (hs hx)
+      exact Or.inl (card_le_one.mpr fun x hx y hy => (h0 _ hx).trans (h0 _ hy).symm)
+    right
+    have hh : 3 * #(arc q (k+1)) ≤ 2 * #(arc q k) :=
+      (not_lt.mp hg).trans (Nat.mul_le_mul_left 2 (card_le_card hu))
+    have hh' : (3:ℝ) * #(arc q (k+1)) ≤ 2 * #(arc q k) := by exact_mod_cast hh
     rw [pow_succ,mul_assoc]
-    exact (Nat.mul_le_mul_left _ (by omega : 2 * (#(arc q (k+1)) - 1) ≤ #(arc q k) - 1)).trans ih
+    exact (mul_le_mul_of_nonneg_left (by linarith only [hh']) (by positivity)).trans h
 
-theorem arc_sixteen (hq : 65536 ≤ q) : (#(arc q 16):ℝ) ≤ (q:ℝ)/16384 := by
-  have h := arc_small (q := q) 16
-  norm_num at h
-  rw [le_div_iff₀ (by norm_num)]
-  exact_mod_cast (by omega : #(arc q 16) * 16384 ≤ q)
+theorem arc_small_explicit (hq : 65536 ≤ q) : (#(arc q 24):ℝ) ≤ (q:ℝ)/16384 := by
+  rcases arc_small (q := q) 24 with h|h
+  · rw [le_div_iff₀ (by norm_num)]
+    exact_mod_cast (by omega : #(arc q 24) * 16384 ≤ q)
+  have hp : 0 ≤ (#(arc q 24):ℝ) := by positivity
+  linarith only [h,hp]
 
-noncomputable def decay : ℝ := 1 - 1/137438953472
+noncomputable def decay : ℝ := 1 - 1/9007199254740992
 
 theorem smoothing_exists : ∃ k : ℕ, 0 < k ∧ decay^k ≤ 1/16384 := by
   have ht := tendsto_pow_atTop_nhds_zero_of_lt_one
@@ -85,8 +109,8 @@ theorem smoothPower_pos : 0 < smoothPower := (Classical.choose_spec smoothing_ex
 
 theorem fast_smooth (hq : 65536 ≤ q) :
     ∑ x : ZMod q, fast x ^ smoothPower ≤ (q:ℝ)/8192 := by
-  have hb (x : ZMod q) : fast x ^ smoothPower ≤ ind (x ∈ arc q 16) + 1/16384 := by
-    by_cases h : x ∈ arc q 16
+  have hb (x : ZMod q) : fast x ^ smoothPower ≤ ind (x ∈ arc q 24) + 1/16384 := by
+    by_cases h : x ∈ arc q 24
     · rw [ind_of_true h]
       exact (pow_le_one₀ (fast_range x).1 (fast_range x).2).trans (by norm_num)
     rw [ind_of_false h,zero_add]
@@ -96,9 +120,9 @@ theorem fast_smooth (hq : 65536 ≤ q) :
     exact (pow_le_pow_left₀ (fast_range x).1 he _).trans (Classical.choose_spec smoothing_exists).2
   refine (sum_le_sum (fun i _ => hb i)).trans ?_
   rw [sum_add_distrib,sum_const,card_univ,ZMod.card,nsmul_eq_mul]
-  have he : ∑ x : ZMod q, ind (x ∈ arc q 16) = (#(arc q 16) : ℝ) := by
+  have he : ∑ x : ZMod q, ind (x ∈ arc q 24) = (#(arc q 24) : ℝ) := by
     simp [ind,arc]
   rw [he]
-  linarith only [arc_sixteen hq]
+  linarith only [arc_small_explicit hq]
 
 end Bernoulli

@@ -20,11 +20,11 @@ open Matrix Finset Module
 
 variable {q m : ℕ} [Fact q.Prime] {ι : Type} [Fintype ι] [DecidableEq ι]
 
-def lazyMatrix (q : ℕ) [Fact q.Prime] (u : LazySample ι 4) : Matrix ι ι (ZMod q) :=
+def lazyMatrix (q : ℕ) [NeZero q] (u : LazySample ι 4) : Matrix ι ι (ZMod q) :=
   Matrix.of fun i j => lazyStep (u i j)
 
 /-- Cost of both null-vector conditions for a single matrix. -/
-noncomputable def bothCost (x y : ι → ZMod q) : ℝ :=
+noncomputable def bothCost {q : ℕ} [NeZero q] (x y : ι → ZMod q) : ℝ :=
   prob fun u => lazyMatrix q u *ᵥ y = 0 ∧ (lazyMatrix q u)ᵀ *ᵥ x = 0
 
 theorem kernel_count (M : Matrix ι ι (ZMod q)) :

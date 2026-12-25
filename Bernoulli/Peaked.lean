@@ -16,7 +16,7 @@ open Finset Matrix
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {q m : ℕ} [Fact q.Prime]
 
-def Peaked (v : ι → ZMod q) : Prop :=
+def Peaked {q : ℕ} [NeZero q] (v : ι → ZMod q) : Prop :=
   (1/2:ℝ)^Fintype.card ι ≤ ∏ i, fast (v i) ^ smoothPower
 
 def PeakedSolution (T : Matrix ι ι (ZMod q)) (z : ι → ZMod q) (A : Sample ι) : Prop :=
@@ -53,9 +53,9 @@ theorem peaked_solution_bound (h : FieldRange q m) (hq : 65536 ≤ q) (hn : 2 * 
   · exact Or.inr ⟨v,ha,hr,he⟩
 
 /-- A large Fourier coefficient at some nonzero frequency. -/
-def Resonant (v : ι → ZMod q) : Prop := ∃ r : ZMod q, r ≠ 0 ∧ Peaked (r • v)
+def Resonant {q : ℕ} [NeZero q] (v : ι → ZMod q) : Prop := ∃ r : ZMod q, r ≠ 0 ∧ Peaked (r • v)
 
-def ResonantSolution (T : Matrix ι ι (ZMod q)) (z : ι → ZMod q) (A : Sample ι) : Prop :=
+def ResonantSolution {q : ℕ} [NeZero q] (T : Matrix ι ι (ZMod q)) (z : ι → ZMod q) (A : Sample ι) : Prop :=
   ∃ v ≠ (0 : ι → ZMod q), Resonant v ∧ (binary (ZMod q) A + T) *ᵥ v = z
 
 theorem resonant_solution_bound (h : FieldRange q m) (hq : 65536 ≤ q)

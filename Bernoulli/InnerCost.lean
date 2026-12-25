@@ -24,7 +24,7 @@ abbrev Address (q : ℕ) (I : Finset ι) := (I → ZMod q) × (I → ZMod q)
 def seedAddress (q : ℕ) (e : I ≃ J) (v : ι → ℤ) : Address q I :=
   (fun i => (v i.val : ZMod q), fun i => (v (e i).val : ZMod q))
 
-noncomputable def addressCost {q : ℕ} [Fact q.Prime] (p : Address q I) : ℝ :=
+noncomputable def addressCost {q : ℕ} [NeZero q] (p : Address q I) : ℝ :=
   bothCost p.1 p.2
 
 variable [Fintype ι] (q : ℕ) [Fact q.Prime]

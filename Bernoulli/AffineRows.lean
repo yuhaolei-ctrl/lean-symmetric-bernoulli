@@ -17,10 +17,11 @@ namespace Bernoulli
 
 open Finset Matrix Module
 
-variable {K ι : Type} [Field K]
+section
+variable {K ι : Type} [Ring K]
 
-/-- The uniform zero-one matrix, interpreted over a field. -/
-def binary (K : Type) [Field K] {ι : Type} (A : Sample ι) : Matrix ι ι K :=
+/-- The uniform zero-one matrix, interpreted over a ring. -/
+def binary (K : Type) [Ring K] {ι : Type} (A : Sample ι) : Matrix ι ι K :=
   Matrix.of fun i j => pick 1 (A s(i,j))
 
 @[simp] theorem binary_apply (A : Sample ι) (i j : ι) :
@@ -31,7 +32,7 @@ theorem binary_symm (A : Sample ι) (i j : ι) :
 
 variable [Fintype ι]
 
-/-- Coordinates of a vector that are nonzero, over any field. -/
+/-- Coordinates of a vector that are nonzero, over any ring. -/
 noncomputable def active (v : ι → K) : Finset ι := by
   classical
   exact univ.filter fun i => v i ≠ 0
@@ -57,6 +58,10 @@ theorem mulVec_active {s : Finset ι} {v : ι → K} (hv : active v ⊆ s)
   symm
   exact sum_subset (subset_univ _) fun j _ hj => by
     rw [show v j = 0 by by_contra h; exact hj (hv (mem_active.mpr h)),mul_zero]
+
+end
+
+variable {K ι : Type} [Field K] [Fintype ι]
 
 def AffineDetermines (s J : Finset ι) (B : Matrix ι ι K) (z : ι → K) : Prop :=
   ∀ v : ι → K, active v ⊆ s → (∀ i ∈ J, (B *ᵥ v) i = z i) → B *ᵥ v = z

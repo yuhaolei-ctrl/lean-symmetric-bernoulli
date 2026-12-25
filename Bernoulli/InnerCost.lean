@@ -43,23 +43,29 @@ theorem inside_probability (e : I ≃ J) (hd : Disjoint I J) (v z : ι → ℤ) 
       (∀ j, ∑ i, pick (x i) (insideRead e A t (i,j)) = b j)) (fun _ => Iff.rfl)]
   exact prob_mono fun t => inside_equations e hd v z A t
 
-theorem seeded_equations (e : I ≃ J) (hd : Disjoint I J)
-    (hl : L ⊆ I) (hr : R ⊆ J) (v z : ι → ℤ) :
+theorem seeded_via {G : Type} [AddCommGroup G] (e : I ≃ J) (hd : Disjoint I J)
+    (hl : L ⊆ I) (hr : R ⊆ J) (v z : ι → G) {c : ℝ}
+    (hc : 0 ≤ c) (hin : ∀ A, prob (fun t => Equations v z (insideFlip e t A)) ≤ c) :
     prob (Equations v z) ≤
-      rowBound v L R ^ #((I ∪ J)ᶜ) * addressCost (seedAddress q e v) := by
+      rowBound v L R ^ #((I ∪ J)ᶜ) * c := by
   let T := (I ∪ J)ᶜ
-  let c := addressCost (seedAddress q e v)
   have hp : prob (RowsAt T v z) ≤ rowBound v L R ^ #T :=
     prob_rows_at v z (hd.mono hl hr) (disjoint_compl_left.mono_right (union_subset_union hl hr))
-  refine le_trans ?_ (mul_le_mul_of_nonneg_right hp (show 0 ≤ c from prob_nonneg _))
+  refine le_trans ?_ (mul_le_mul_of_nonneg_right hp hc)
   rw [prob_randomize (Equations v z) (insideFlip e),prob_eq_mean,← mean_mul_const]
   apply mean_mono
   intro A
   by_cases ho : RowsAt T v z A
   · rw [ind_of_true ho,one_mul]
-    exact inside_probability q e hd v z A
+    exact hin A
   · rw [ind_of_false ho,zero_mul]
     exact le_of_eq (prob_of_empty fun t ht => ho (outside_rows e v z A t ht))
+
+theorem seeded_equations (e : I ≃ J) (hd : Disjoint I J)
+    (hl : L ⊆ I) (hr : R ⊆ J) (v z : ι → ℤ) :
+    prob (Equations v z) ≤
+      rowBound v L R ^ #((I ∪ J)ᶜ) * addressCost (seedAddress q e v) :=
+  seeded_via e hd hl hr v z (prob_nonneg _) (inside_probability q e hd v z)
 
 theorem pad_disjoint {l : ℕ} (hn : 2*l ≤ Fintype.card ι)
     (hd : Disjoint L R) (hl : #L ≤ l) (hr : #R ≤ l) :

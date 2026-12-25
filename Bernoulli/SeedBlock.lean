@@ -98,7 +98,7 @@ theorem walk_residual (v : ι → G) (x y : ι → Bool) (S : Finset ι)
   rw [← hz,← sum_subtype S (fun _ => Iff.rfl) (fun i => pick (v i) (y i))]
   rw [← he,walk,walk,← sum_sdiff (subset_univ S),add_sub_cancel_left]
 
-theorem inside_equations (e : I ≃ J) (hd : Disjoint I J) (v z : ι → ℤ) (A : Sample ι)
+theorem inside_equations (e : I ≃ J) (hd : Disjoint I J) (v z : ι → G) (A : Sample ι)
     (t : I × I → Bool) (h : Equations v z (insideFlip e t A)) :
     (∀ i : I, ∑ j : I, pick (v (e j).val) (insideRead e A t (i,j)) =
         z i.val - walk v (univ \ J) (row i.val A)) ∧

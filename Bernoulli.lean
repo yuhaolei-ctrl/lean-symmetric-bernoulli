@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.RuleBudget
+public import Bernoulli.IsotropicTail

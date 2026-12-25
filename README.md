@@ -240,6 +240,12 @@ singular matrices with no such pair.
   diameters. [RuleBudget](Bernoulli/RuleBudget.lean) bounds the log of
   the number of different columns produced by short linear functionals
   with bounded denominators.
+- [Encode](Bernoulli/Encode.lean) bounds the number of possible bounded
+  tuples when each tuple fits in some lattice of bounded cost.
+  [IsotropicRank](Bernoulli/IsotropicRank.lean) transfers inverse-form
+  isotropy to a rank drop on the orthogonal complement. Combining the
+  two gives [IsotropicTail](Bernoulli/IsotropicTail.lean), a probability
+  bound that permits the lattice to depend on the random matrix.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

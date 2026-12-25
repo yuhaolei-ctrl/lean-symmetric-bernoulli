@@ -199,6 +199,16 @@ def realVec {ι : Type} (v : ι → ℤ) : ι → ℝ := fun i => (v i : ℝ)
 def LowKernel {ι : Type} [Fintype ι] (M : ℕ) (B : Sample ι) : Prop :=
   ∃ v : ι → ℤ, v ≠ 0 ∧ (∀ i, |v i| ≤ (M : ℤ)) ∧ realVec v ∈ nullSpace B
 
+
+def intBits {ι : Type} (A : Sample ι) : Matrix ι ι ℤ :=
+  Matrix.of fun i j => if A s(i,j) then 1 else 0
+
+def DeepSquare {n : ℕ} (B : Sample (Fin n)) : Prop :=
+  (intBits B).det ≠ 0 ∧ ∃ d : ℤ, d^2 ∣ (intBits B).det ∧
+    (height (n+1) : ℝ)^2 < 2 * ((n:ℝ)+1) * (d:ℝ)^2
+
+noncomputable def deepAvg (n : ℕ) : ℝ :=
+  mean (fun B : Sample (Fin n) => ind (DeepSquare B) * shortCols B)
 /-- Contribution of equal or opposite rows, both signs combined. -/
 theorem repeated_asymptotic : Tendsto (fun n => d n / scale n) atTop (𝓝 1) := by
   sorry
@@ -271,6 +281,12 @@ exponentially negligible contribution. -/
 theorem low_kernel_exp :
     ∀ᶠ n in atTop, prob (fun B : Sample (Fin n) => ¬TrivialRows B ∧ LowKernel (height n) B)
       ≤ (9/20 : ℝ)^n + (1/4 : ℝ)^n := by
+  sorry
+
+/-- The weighted criterion can be restricted to large square divisors. -/
+theorem main_iff_deep :
+    Tendsto (fun n => p n / scale n) atTop (𝓝 1) ↔
+      Tendsto (fun n => deepAvg n / ((n:ℝ)+1)) atTop (𝓝 0) := by
   sorry
 
 end Bernoulli

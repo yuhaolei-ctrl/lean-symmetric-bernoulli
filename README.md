@@ -65,6 +65,12 @@ singular matrices with no such pair.
   zero-one singularity with an integer kernel vector of nonzero height
   at most $2^{\lfloor\sqrt n/2^{20}\rfloor}$ is bounded above by
   $(9/20)^n+(1/4)^n$. Height here is the largest absolute coordinate.
+- [IntegralKernel](Bernoulli/IntegralKernel.lean) and [Minor](Bernoulli/Minor.lean)
+  give an integral factorization of the adjugate in corank one.
+  [Deep](Bernoulli/Deep.lean) restricts the truncated criterion to cores
+  whose nonzero determinant is divisible by a square larger than
+  $2^{2\lfloor\sqrt{n+1}/2^{20}\rfloor}/(2(n+1))$. The loss in the
+  mean is at most $(9/10)^{n+1}+(1/2)^{n+1}$ for sufficiently large $n$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

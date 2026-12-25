@@ -48,6 +48,16 @@ singular matrices with no such pair.
   Take zero on singular cores. Write $W_n$ for the uniform average.
   The nontrivial corank-one probability in order $n+1$ equals
   $(n+1)2^{-n-1}W_n$. Thus the target is equivalent to $W_n=o(n)$.
+- [Truncation](Bernoulli/Truncation.lean) shows that the weighted
+  criterion is unchanged if one restricts to
+  $1+\Vert B^{-1}x\Vert_2^2\le 2(n+1)$.
+- [Support](Bernoulli/Support.lean), [ThreeBits](Bernoulli/ThreeBits.lean),
+  [Resample](Bernoulli/Resample.lean) and [Sparse](Bernoulli/Sparse.lean)
+  prove that after ruling out zero and repeated rows, a nonzero kernel
+  vector of support at most $n/128$ costs at most $(9/20)^n$ in the
+  zero-one model. [FreshCount](Bernoulli/FreshCount.lean) deduces the
+  equivalent unweighted criterion: the mean number of admissible new
+  columns, excluding zero and the old columns, must be $o(n^2)$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

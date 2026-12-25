@@ -152,6 +152,39 @@ noncomputable def weightedCols {ι : Type} [Fintype ι] [DecidableEq ι]
 noncomputable def weightedAvg (n : ℕ) : ℝ :=
   mean (weightedCols (ι := Fin n))
 
+/-- A column whose normalized kernel vector has squared length at most
+twice the ambient dimension. -/
+def Short {ι : Type} [Fintype ι] [DecidableEq ι] (B : Sample ι) (x : ι → Bool) : Prop :=
+  1 + energy (solveCol B x) ≤ 2 * ((Fintype.card ι : ℝ)+1)
+
+/-- Weighted count truncated at squared length twice the ambient dimension. -/
+noncomputable def shortCols {ι : Type} [Fintype ι] [DecidableEq ι] (B : Sample ι) : ℝ :=
+  ∑ x : ι → Bool, ind (Admissible Fresh B x) * colWeight B x * ind (Short B x)
+
+/-- Mean of the truncated weighted count. -/
+noncomputable def shortAvg (n : ℕ) : ℝ := mean (shortCols (ι := Fin n))
+
+/-- The coordinates on which the vector is nonzero. -/
+noncomputable def supp {ι : Type} [Fintype ι] (v : ι → ℝ) : Finset ι := by
+  classical
+  exact Finset.univ.filter fun i => v i ≠ 0
+
+/-- A zero-one matrix without trivial rows possessing a nonzero kernel
+vector supported on at most m coordinates. -/
+def Sparse {ι : Type} [Fintype ι] (m : ℕ) (A : Sample ι) : Prop :=
+  ¬TrivialRows A ∧ ∃ v ∈ nullSpace A, v ≠ 0 ∧ (supp v).card ≤ m
+
+/-- Number of columns satisfying a test. -/
+noncomputable def countCols {ι : Type} [Fintype ι] [DecidableEq ι]
+    (T : Test ι) (B : Sample ι) : ℕ := Nat.card {x // Admissible T B x}
+
+/-- Mean number of columns satisfying a test. -/
+noncomputable def avgCols {ι : Type} [Fintype ι] [DecidableEq ι] (T : Test ι) : ℝ :=
+  mean fun B => (countCols T B : ℝ)
+
+/-- Expected number of admissible nonzero columns distinct from the old ones. -/
+noncomputable def freshAvg (n : ℕ) : ℝ := avgCols (Fresh (ι := Fin n))
+
 /-- Contribution of equal or opposite rows, both signs combined. -/
 theorem repeated_asymptotic : Tendsto (fun n => d n / scale n) atTop (𝓝 1) := by
   sorry
@@ -196,6 +229,27 @@ theorem simple_weighted_formula (n : ℕ) :
 theorem main_iff_weighted :
     Tendsto (fun n => p n / scale n) atTop (𝓝 1) ↔
       Tendsto (fun n => weightedAvg n / ((n:ℝ)+1)) atTop (𝓝 0) := by
+  sorry
+
+/-- The truncated weighted mean loses at most half the mass. -/
+theorem weightedAvg_le_twice_short (n : ℕ) : weightedAvg n ≤ 2 * shortAvg n := by
+  sorry
+
+/-- The criterion can use a fixed cutoff on the squared norm. -/
+theorem main_iff_short :
+    Tendsto (fun n => p n / scale n) atTop (𝓝 1) ↔
+      Tendsto (fun n => shortAvg n / ((n:ℝ)+1)) atTop (𝓝 0) := by
+  sorry
+
+/-- A strict exponential improvement for sparse kernel vectors. -/
+theorem sparse_exp (n : ℕ) :
+    prob (Sparse (ι := Fin n) (n/128)) ≤ (9/20 : ℝ)^n := by
+  sorry
+
+/-- An alternative criterion on the unweighted count of admissible columns. -/
+theorem main_iff_fresh :
+    Tendsto (fun n => p n / scale n) atTop (𝓝 1) ↔
+      Tendsto (fun n => freshAvg n / ((n:ℝ)+1)^2) atTop (𝓝 0) := by
   sorry
 
 end Bernoulli

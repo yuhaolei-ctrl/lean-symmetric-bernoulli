@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.WeightedCount
+public import Bernoulli.FreshCount

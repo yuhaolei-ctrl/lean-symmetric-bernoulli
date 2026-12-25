@@ -10,7 +10,11 @@
     "Bernoulli.corank_recursion",
     "Bernoulli.main_iff_simple",
     "Bernoulli.simple_weighted_formula",
-    "Bernoulli.main_iff_weighted"
+    "Bernoulli.main_iff_weighted",
+    "Bernoulli.weightedAvg_le_twice_short",
+    "Bernoulli.main_iff_short",
+    "Bernoulli.sparse_exp",
+    "Bernoulli.main_iff_fresh"
   ],
   "definition_names": [],
   "permitted_axioms": [

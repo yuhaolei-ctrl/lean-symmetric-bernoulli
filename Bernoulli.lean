@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ClusterBound
+public import Bernoulli.SimpleBranch

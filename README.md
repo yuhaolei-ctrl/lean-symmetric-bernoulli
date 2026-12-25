@@ -260,6 +260,13 @@ singular matrices with no such pair.
   the matrix contracts all vectors. [ClusterBound](Bernoulli/ClusterBound.lean)
   then bounds the size of a family of short inverse images with integral
   pairings on differences. No prior bound on those pairings is needed.
+- [CyclicIndex](Bernoulli/CyclicIndex.lean) considers any cyclic
+  subgroup of the integer cokernel, of index $g$.
+  [PairLabels](Bernoulli/PairLabels.lean) proves that $g^3$ labels
+  suffice to make the mixed differences integral within each class.
+  [SimpleBranch](Bernoulli/SimpleBranch.lean) bounds the logarithm of
+  the count of short integral quadratic values by $2n/2^u+3\log g$
+  outside a specified exceptional event.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

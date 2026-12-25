@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ParityFill
+public import Bernoulli.ZeroBlock

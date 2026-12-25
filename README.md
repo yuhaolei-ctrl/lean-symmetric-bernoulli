@@ -204,6 +204,15 @@ singular matrices with no such pair.
   in each quotient to $1-1/M$ in the full space with $M^{20}$ summands.
   Here $M$ is a power of two and the final additive loss in natural
   log-cardinality is at most $M^{20}$.
+- [ParityInterpolate](Bernoulli/ParityInterpolate.lean) uses real
+  polynomial interpolation on bounded integer lifts. The
+  [character rank estimate](Bernoulli/CoordinateSigns.lean) and a
+  [translation argument](Bernoulli/TranslateRank.lean) give a large
+  [principal block](Bernoulli/EvenBlock.lean) with even mixed differences.
+  [ZeroBlock](Bernoulli/ZeroBlock.lean) proves an explicit bound on the
+  logarithmic loss in selecting a block where every mixed difference
+  $M_{ij}-M_{i\ell}-M_{kj}+M_{k\ell}$ is zero. The input is any square
+  integer matrix with bounds on the entries and the real rank.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

@@ -18,6 +18,19 @@ singular matrices with no such pair.
 - [Model](Bernoulli/Model.lean) defines the sample, matrix, events, and normalization.
 - [Sample](Bernoulli/Sample.lean) proves the sample size and the bijection
   that exposes a chosen row and leaves a smaller symmetric sample.
+- [Match](Bernoulli/Match.lean) and [Pairs](Bernoulli/Pairs.lean) count
+  individual signed equalities and their pairwise intersections, including
+  shared endpoints. [Probability](Bernoulli/Probability.lean) proves the
+  two-term Bonferroni bound used to combine them.
+- [Leading](Bernoulli/Leading.lean) proves the repeated-pair asymptotic,
+  the lower bound, and the equivalence of the target to
+  $r_n=o(n^2 2^{-n})$, where $r_n$ excludes all equal or opposite pairs.
+
+[Challenge](Challenge.lean) contains the statement-only copies of the
+declared results. Its intentional holes are separate from the proofs.
+[Solution](Solution.lean) imports the proof library and does not import
+Challenge. The current [comparison list](comparator.json) covers only
+proved results and does not claim the full target.
 
 The project pins Lean and Mathlib v4.35.0. For a fresh checkout run
 `lake exe cache get` and `lake build`.

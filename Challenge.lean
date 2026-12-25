@@ -4,6 +4,8 @@ public import Mathlib.Data.Sym.NatCard
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 
+public import Mathlib.Analysis.Asymptotics.Lemmas
+
 /-!
 # Symmetric Bernoulli matrices
 
@@ -52,5 +54,21 @@ noncomputable def r (n : ℕ) : ℝ :=
 
 /-- The proposed leading term. -/
 noncomputable def scale (n : ℕ) : ℝ := (n : ℝ)^2 * (1/2 : ℝ)^n
+
+open Filter Topology Asymptotics
+
+/-- Contribution of equal or opposite rows, both signs combined. -/
+theorem repeated_asymptotic : Tendsto (fun n => d n / scale n) atTop (𝓝 1) := by
+  sorry
+
+/-- One-sided asymptotic lower bound for singularity. -/
+theorem singular_lower (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop, (1 - ε) * scale n ≤ p n := by
+  sorry
+
+/-- Exact equivalence, with the remaining probabilistic bound on the right. -/
+theorem main_iff_littleO :
+    Tendsto (fun n => p n / scale n) atTop (𝓝 1) ↔ r =o[atTop] scale := by
+  sorry
 
 end Bernoulli

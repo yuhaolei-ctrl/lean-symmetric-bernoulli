@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.Sample
+public import Bernoulli.Leading

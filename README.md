@@ -115,6 +115,13 @@ singular matrices with no such pair.
   The proof gives an exponential bound also for a symmetric zero-one
   matrix plus an arbitrary fixed symmetric integral matrix. The bound is
   uniform in the size of the entries of the shift.
+- [PowerMoment](Bernoulli/PowerMoment.lean) through [RealDefect](Bernoulli/RealDefect.lean)
+  control all coranks by testing tuples on a common random block.
+  For order $n$ and any integral shift, the probability of real corank
+  at least $k$ in the zero-one model is at most
+  $2^{-n\lfloor k/200000\rfloor}$. For symmetric integral shifts
+  and sufficiently large $n$, a second bound is
+  $2^{-\lfloor nk/2^{60}\rfloor}$, valid also at small positive $k$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

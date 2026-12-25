@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.Exponential
+public import Bernoulli.RealDefect

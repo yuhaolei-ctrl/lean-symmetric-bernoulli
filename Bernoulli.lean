@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ColumnRule
+public import Bernoulli.RuleBudget

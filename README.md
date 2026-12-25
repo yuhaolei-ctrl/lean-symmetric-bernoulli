@@ -233,6 +233,13 @@ singular matrices with no such pair.
   proves that a coordinate with a small increase in cost is determined
   by a short integer linear functional on a common lattice and a bounded
   positive denominator.
+- [GramCell](Bernoulli/GramCell.lean) obtains a large, small-diameter
+  subset of a lattice by approximating a real Gram factor with integer
+  matrices and counting a fiber in a box. [ResidueVolume](Bernoulli/ResidueVolume.lean)
+  bounds the number of attainable binary residues by iterating on
+  diameters. [RuleBudget](Bernoulli/RuleBudget.lean) bounds the log of
+  the number of different columns produced by short linear functionals
+  with bounded denominators.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

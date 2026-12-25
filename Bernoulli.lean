@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.PairTail
+public import Bernoulli.ClusterBound

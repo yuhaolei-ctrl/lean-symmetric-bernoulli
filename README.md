@@ -253,6 +253,13 @@ singular matrices with no such pair.
   binary length of $\ell$, the probability of a set of size at least
   $\exp(n/2^u)$ with all pairings bounded by $n/2^{110u}$ in absolute
   value is at most $(n+1)^2 2^{-nu}$ for sufficiently large $n$.
+- [SmallProjection](Bernoulli/SmallProjection.lean) controls the lower
+  tail of a random bit vector's projected length by flipping one bit at
+  a time. [BulkTail](Bernoulli/BulkTail.lean) uses deletion of principal
+  rows and columns to bound the probability of a large subspace on which
+  the matrix contracts all vectors. [ClusterBound](Bernoulli/ClusterBound.lean)
+  then bounds the size of a family of short inverse images with integral
+  pairings on differences. No prior bound on those pairings is needed.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

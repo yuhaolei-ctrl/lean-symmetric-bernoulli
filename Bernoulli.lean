@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ManyPairings
+public import Bernoulli.ColumnRule

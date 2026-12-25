@@ -227,6 +227,12 @@ singular matrices with no such pair.
   bounded integer vectors with bounded integral pairings for a real
   bilinear form gives a totally isotropic lattice with explicit rank,
   generator and height bounds.
+- [Submodular](Bernoulli/Submodular.lean) proves the squared-covolume
+  inequality by splitting off one generator at a time. [NearGrid](Bernoulli/NearGrid.lean)
+  compares an optimal lattice and its competitors. [ColumnRule](Bernoulli/ColumnRule.lean)
+  proves that a coordinate with a small increase in cost is determined
+  by a short integer linear functional on a common lattice and a bounded
+  positive denominator.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

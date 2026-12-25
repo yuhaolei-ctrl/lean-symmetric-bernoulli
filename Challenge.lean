@@ -57,6 +57,26 @@ noncomputable def scale (n : ℕ) : ℝ := (n : ℝ)^2 * (1/2 : ℝ)^n
 
 open Filter Topology Asymptotics
 
+/-- Read a bit as the real number 0 or 1. -/
+def bit (b : Bool) : ℝ := if b then 1 else 0
+
+/-- A real symmetric zero-one matrix, including its random diagonal. -/
+def bits {ι : Type} (B : Sample ι) : Matrix ι ι ℝ :=
+  Matrix.of fun i j => bit (B s(i,j))
+
+/-- The matrix in the zero-one model has a zero row or two equal rows. -/
+def TrivialRows {ι : Type} (B : Sample ι) : Prop :=
+  (∃ i, ∀ j, B s(i,j) = false) ∨
+  ∃ i j, i ≠ j ∧ ∀ k, B s(i,k) = B s(j,k)
+
+/-- Singularity in the zero-one model. -/
+def BitSingular {ι : Type} [Fintype ι] [DecidableEq ι] (B : Sample ι) : Prop :=
+  (bits B).det = 0
+
+/-- The nontrivial singular event in the zero-one model. -/
+def Exceptional {ι : Type} [Fintype ι] [DecidableEq ι] (B : Sample ι) : Prop :=
+  BitSingular B ∧ ¬TrivialRows B
+
 /-- Contribution of equal or opposite rows, both signs combined. -/
 theorem repeated_asymptotic : Tendsto (fun n => d n / scale n) atTop (𝓝 1) := by
   sorry
@@ -69,6 +89,16 @@ theorem singular_lower (ε : ℝ) (hε : 0 < ε) :
 /-- Exact equivalence, with the remaining probabilistic bound on the right. -/
 theorem main_iff_littleO :
     Tendsto (fun n => p n / scale n) atTop (𝓝 1) ↔ r =o[atTop] scale := by
+  sorry
+
+/-- Exact reduction to the ordinary symmetric zero-one model. -/
+theorem singular_bit_prob (n : ℕ) :
+    p (n+1) = prob (BitSingular (ι := Fin n)) := by
+  sorry
+
+/-- Under the same reduction the two exclusions agree as well. -/
+theorem residual_bit_prob (n : ℕ) :
+    r (n+1) = prob (Exceptional (ι := Fin n)) := by
   sorry
 
 end Bernoulli

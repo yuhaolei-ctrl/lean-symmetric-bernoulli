@@ -4,7 +4,9 @@
   "theorem_names": [
     "Bernoulli.repeated_asymptotic",
     "Bernoulli.singular_lower",
-    "Bernoulli.main_iff_littleO"
+    "Bernoulli.main_iff_littleO",
+    "Bernoulli.singular_bit_prob",
+    "Bernoulli.residual_bit_prob"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -25,6 +25,14 @@ singular matrices with no such pair.
 - [Leading](Bernoulli/Leading.lean) proves the repeated-pair asymptotic,
   the lower bound, and the equivalence of the target to
   $r_n=o(n^2 2^{-n})$, where $r_n$ excludes all equal or opposite pairs.
+- [Transport](Bernoulli/Transport.lean), [Switch](Bernoulli/Switch.lean)
+  and [Bits](Bernoulli/Bits.lean) give an exact reduction to a smaller
+  zero-one matrix with no zero or repeated row.
+- [Schur](Bernoulli/Schur.lean), [Mean](Bernoulli/Mean.lean) and
+  [Extensions](Bernoulli/Extensions.lean) prove that the probability
+  of a singular extension at a fixed index, with an invertible core
+  and an arbitrary test on the new column, is exactly the expected
+  admissible column count times $2^{-(n+1)}$ for a core of size $n$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

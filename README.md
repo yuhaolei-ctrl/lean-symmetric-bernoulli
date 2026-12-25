@@ -161,6 +161,14 @@ singular matrices with no such pair.
   form probabilities modulo $pq$ within $4\cdot 2^{-k}$ of
   $\Pr(E)/(pq)$ for any event $E$ on cores invertible modulo $pq$,
   under `PairRange`. The two primes may coincide.
+- [SquareStep](Bernoulli/SquareStep.lean) and [SquareBound](Bernoulli/SquareBound.lean)
+  prove a prime-square divisibility bound by separating old cores of
+  corank zero, one and at least two. [PrimeRange](Bernoulli/PrimeRange.lean)
+  and [SquareSieve](Bernoulli/SquareSieve.lean) give an absolute integer
+  $C>0$ such that, for all sufficiently large $n$, all $H\ge65536$
+  and every fixed symmetric integral shift $T$ of order $n+1$,
+  the probability that some prime $q$ in $[H+2,2^{\lfloor n/C\rfloor}]$
+  satisfies $q^2\mid\det(B+T)$ is at most $4/H$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

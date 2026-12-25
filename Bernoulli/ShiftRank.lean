@@ -63,7 +63,7 @@ theorem shifted_singular_mod (h : FieldRange q m) (hn : 2 * seedSize m ≤ (n/2)
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
-theorem cast_binary (A : Sample ι) :
+theorem cast_binary {q : ℕ} [NeZero q] (A : Sample ι) :
     (Int.castRingHom (ZMod q)).mapMatrix (intBits A) = binary (ZMod q) A := by
   ext i j
   simp only [RingHom.mapMatrix_apply,Matrix.map_apply,Int.coe_castRingHom,

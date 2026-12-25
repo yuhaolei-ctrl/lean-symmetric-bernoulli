@@ -33,7 +33,7 @@ omit [Field K] in
 theorem submatrix_symm {κ : Type} {T : Matrix ι ι K} (hs : Tᵀ = T) (f : κ → ι) :
     (T.submatrix f f)ᵀ = T.submatrix f f := by rw [transpose_submatrix,hs]
 
-theorem binary_augment (T : Matrix (Unit ⊕ ι) (Unit ⊕ ι) K) (hs : Tᵀ = T)
+theorem binary_augment {K : Type} [Ring K] (T : Matrix (Unit ⊕ ι) (Unit ⊕ ι) K) (hs : Tᵀ = T)
     (A : Sample ι) (x : ι → Bool) (b : Bool) :
     binary K (border A (pack b x)) + T =
       augment (binary K A + unborder T)

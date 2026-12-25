@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ProductUniform
+public import Bernoulli.SquareSieve

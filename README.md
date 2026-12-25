@@ -145,6 +145,13 @@ singular matrices with no such pair.
   and [QuadUniform](Bernoulli/QuadUniform.lean) turn this into a centered
   variance estimate for the inverse quadratic form. The test on the
   invertible core may be arbitrary.
+- [MixRange](Bernoulli/MixRange.lean) and [UniformStep](Bernoulli/UniformStep.lean)
+  estimate a failed corank drop on any specified event on the old core.
+  [TailStep](Bernoulli/TailStep.lean), [TailRate](Bernoulli/TailRate.lean)
+  and [PrimeTail](Bernoulli/PrimeTail.lean) imply
+  $\Pr(\operatorname{corank}_{\mathbb F_q}(B+T)\ge r)
+  \le (q-1)^{-r}+(1+5n)2^{-k}$ for every fixed symmetric shift $T$
+  and every $r$ under the hypotheses of `prime_tail`.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

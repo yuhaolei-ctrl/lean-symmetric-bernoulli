@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.QuadUniform
+public import Bernoulli.PrimeTail

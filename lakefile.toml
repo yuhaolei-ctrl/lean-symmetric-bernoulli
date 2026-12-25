@@ -7,6 +7,11 @@ pp.unicode.fun = true
 autoImplicit = false
 
 [[require]]
+name = "PFR"
+git = "https://github.com/teorth/pfr.git"
+rev = "ebe2d96230b1abb190f74592aace441a0f10fe09"
+
+[[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.35.0"

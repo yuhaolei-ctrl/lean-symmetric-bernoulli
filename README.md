@@ -196,6 +196,14 @@ singular matrices with no such pair.
   with a large prime square and more than $N^3$ fresh admissible columns.
   A private prime divides the given coordinate of the primitive generator
   and no other coordinate.
+- [ParityGrowth](Bernoulli/ParityGrowth.lean) applies the polynomial
+  Freiman-Ruzsa covering theorem of Gowers, Green, Manners and Tao
+  ([Lean formalization](https://github.com/teorth/pfr/blob/ebe2d96230b1abb190f74592aace441a0f10fe09/PFR/Main.lean))
+  to every linear quotient of a binary vector space. [ParityFill](Bernoulli/ParityFill.lean)
+  raises a lower bound $\rho=1/M$ on the fraction of log-cardinality
+  in each quotient to $1-1/M$ in the full space with $M^{20}$ summands.
+  Here $M$ is a power of two and the final additive loss in natural
+  log-cardinality is at most $M^{20}$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.HardLimit
+public import Bernoulli.ParityFill

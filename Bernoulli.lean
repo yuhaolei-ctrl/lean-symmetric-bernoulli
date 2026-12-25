@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.MaskChoice
+public import Bernoulli.QuotientTail

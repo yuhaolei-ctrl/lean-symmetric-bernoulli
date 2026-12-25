@@ -15,7 +15,7 @@
     "Bernoulli.main_iff_short",
     "Bernoulli.sparse_exp",
     "Bernoulli.main_iff_fresh",
-    "Bernoulli.low_kernel_exp",
+    "Bernoulli.low_kernel_linear",
     "Bernoulli.main_iff_deep"
   ],
   "definition_names": [],

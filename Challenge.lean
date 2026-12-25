@@ -187,10 +187,10 @@ noncomputable def avgCols {ι : Type} [Fintype ι] [DecidableEq ι] (T : Test ι
 noncomputable def freshAvg (n : ℕ) : ℝ := avgCols (Fresh (ι := Fin n))
 
 /-- Base-two exponent of the allowed coordinate height. -/
-def heightBits (n : ℕ) : ℕ := n.sqrt / 1048576
+def linearBits (n : ℕ) : ℕ := n / 68719476736
 
 /-- Integer height allowed in the small-kernel bound. -/
-def height (n : ℕ) : ℕ := 2 ^ heightBits n
+def exponentialHeight (n : ℕ) : ℕ := 2 ^ linearBits n
 
 /-- Integer vectors in the real coordinate space. -/
 def realVec {ι : Type} (v : ι → ℤ) : ι → ℝ := fun i => (v i : ℝ)
@@ -199,13 +199,12 @@ def realVec {ι : Type} (v : ι → ℤ) : ι → ℝ := fun i => (v i : ℝ)
 def LowKernel {ι : Type} [Fintype ι] (M : ℕ) (B : Sample ι) : Prop :=
   ∃ v : ι → ℤ, v ≠ 0 ∧ (∀ i, |v i| ≤ (M : ℤ)) ∧ realVec v ∈ nullSpace B
 
-
 def intBits {ι : Type} (A : Sample ι) : Matrix ι ι ℤ :=
   Matrix.of fun i j => if A s(i,j) then 1 else 0
 
 def DeepSquare {n : ℕ} (B : Sample (Fin n)) : Prop :=
   (intBits B).det ≠ 0 ∧ ∃ d : ℤ, d^2 ∣ (intBits B).det ∧
-    (height (n+1) : ℝ)^2 < 2 * ((n:ℝ)+1) * (d:ℝ)^2
+    (exponentialHeight (n+1) : ℝ)^2 < 2 * ((n:ℝ)+1) * (d:ℝ)^2
 
 noncomputable def deepAvg (n : ℕ) : ℝ :=
   mean (fun B : Sample (Fin n) => ind (DeepSquare B) * shortCols B)
@@ -278,8 +277,8 @@ theorem main_iff_fresh :
 
 /-- Nontrivial kernel vectors of bounded integer height give an
 exponentially negligible contribution. -/
-theorem low_kernel_exp :
-    ∀ᶠ n in atTop, prob (fun B : Sample (Fin n) => ¬TrivialRows B ∧ LowKernel (height n) B)
+theorem low_kernel_linear :
+    ∀ᶠ n in atTop, prob (fun B : Sample (Fin n) => ¬TrivialRows B ∧ LowKernel (exponentialHeight n) B)
       ≤ (9/20 : ℝ)^n + (1/4 : ℝ)^n := by
   sorry
 

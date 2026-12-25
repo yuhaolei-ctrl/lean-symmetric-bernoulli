@@ -38,7 +38,7 @@ theorem deepAvg_le (n : ℕ) : deepAvg n ≤ shortAvg n :=
 theorem deep_pivot_bound (i : Fin (n+1)) (A : Sample (Fin (n+1))) :
     shortPivot (relabel (moveFirst i) A) ≤
       ind (DeepSquare (minorAt i A)) * shortPivot (relabel (moveFirst i) A) +
-        ind (¬TrivialRows A ∧ LowKernel (height (n+1)) A) := by
+        ind (¬TrivialRows A ∧ LowKernel (exponentialHeight (n+1)) A) := by
   by_cases hd : DeepSquare (minorAt i A)
   · rw [ind_of_true hd,one_mul]
     exact le_add_of_nonneg_right (ind_nonneg _)
@@ -48,10 +48,10 @@ theorem deep_pivot_bound (i : Fin (n+1)) (A : Sample (Fin (n+1))) :
     rw [fitsFreshFirst_iff,exceptional_relabel] at hf
     by_cases hs : Short (core (relabel (moveFirst i) A))
         (cross (headRow (relabel (moveFirst i) A)))
-    · have hl : LowKernel (height (n+1)) A :=
+    · have hl : LowKernel (exponentialHeight (n+1)) A :=
         by_contra fun h => hd (short_forces_square i hf.1 h hf.2 hs)
       rw [ind_of_true hs,mul_one,
-        ind_of_true (show ¬TrivialRows A ∧ LowKernel (height (n+1)) A from ⟨hf.1.2,hl⟩)]
+        ind_of_true (show ¬TrivialRows A ∧ LowKernel (exponentialHeight (n+1)) A from ⟨hf.1.2,hl⟩)]
       exact colWeight_le_one _ _
     · rw [ind_of_false hs,mul_zero]
       exact ind_nonneg _
@@ -76,7 +76,7 @@ theorem mean_deep_pivot (i : Fin (n+1)) :
 
 theorem short_deep_finite (n : ℕ) :
     (1/2 : ℝ)^(n+1) * shortAvg n ≤ (1/2 : ℝ)^(n+1) * deepAvg n +
-      prob (fun A : Sample (Fin (n+1)) => ¬TrivialRows A ∧ LowKernel (height (n+1)) A) := by
+      prob (fun A : Sample (Fin (n+1)) => ¬TrivialRows A ∧ LowKernel (exponentialHeight (n+1)) A) := by
   let i : Fin (n+1) := 0
   have h := mean_mono (deep_pivot_bound i)
   rw [mean_add, mean_deep_pivot, ← prob_eq_mean,
@@ -86,7 +86,7 @@ theorem short_deep_finite (n : ℕ) :
 
 theorem short_deep_gap :
     ∀ᶠ n in atTop, shortAvg n ≤ deepAvg n + (9/10 : ℝ)^(n+1) + (1/2 : ℝ)^(n+1) := by
-  filter_upwards [(tendsto_add_atTop_nat 1).eventually low_kernel_exp] with n hn
+  filter_upwards [(tendsto_add_atTop_nat 1).eventually low_kernel_linear] with n hn
   apply le_of_mul_le_mul_left _ (show 0 < (1/2 : ℝ)^(n+1) by positivity)
   rw [mul_add,mul_add,← mul_pow,← mul_pow,add_assoc]
   norm_num

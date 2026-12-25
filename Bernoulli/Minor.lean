@@ -1,6 +1,7 @@
 module
 
 public import Bernoulli.IntegralKernel
+public import Bernoulli.ExponentialHeight
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -24,7 +25,7 @@ open Matrix Finset Sum
 enough to be forced by a short normalized but tall integral kernel vector. -/
 def DeepSquare {n : ℕ} (B : Sample (Fin n)) : Prop :=
   (intBits B).det ≠ 0 ∧ ∃ d : ℤ, d^2 ∣ (intBits B).det ∧
-    (height (n+1) : ℝ)^2 < 2 * ((n:ℝ)+1) * (d:ℝ)^2
+    (exponentialHeight (n+1) : ℝ)^2 < 2 * ((n:ℝ)+1) * (d:ℝ)^2
 
 variable {n : ℕ} {A : Sample (Fin (n+1))}
 
@@ -82,12 +83,12 @@ theorem minor_square {u : Fin (n+1) → ℤ} (hu : Generator A u) (hs : BitSingu
   exact ⟨g,by rw [← cofactor_det,hg]; ring⟩
 
 theorem height_lt_energy {u : Fin (n+1) → ℤ} (hu : Generator A u)
-    (hl : ¬LowKernel (height (n+1)) A) :
-    (height (n+1) : ℝ)^2 < energy (realVec u) := by
-  obtain ⟨i,hi⟩ : ∃ i, (height (n+1):ℤ) < |u i| := by
+    (hl : ¬LowKernel (exponentialHeight (n+1)) A) :
+    (exponentialHeight (n+1) : ℝ)^2 < energy (realVec u) := by
+  obtain ⟨i,hi⟩ : ∃ i, (exponentialHeight (n+1):ℤ) < |u i| := by
     by_contra! h
     exact hl ⟨u,hu.1,h,hu.2.1⟩
-  have hi' : (height (n+1):ℝ) < |realVec u i| := by
+  have hi' : (exponentialHeight (n+1):ℝ) < |realVec u i| := by
     rw [realVec,← Int.cast_abs]
     exact_mod_cast hi
   have he := pow_lt_pow_left₀ hi' (Nat.cast_nonneg _) (by decide : 2 ≠ 0)
@@ -96,7 +97,7 @@ theorem height_lt_energy {u : Fin (n+1) → ℤ} (hu : Generator A u)
     (fun j _ => sq_nonneg _) (mem_univ i))
 
 theorem short_forces_square (i : Fin (n+1)) (he : Exceptional A)
-    (hl : ¬ LowKernel (height (n+1)) A) (hb : ¬ BitSingular (minorAt i A))
+    (hl : ¬ LowKernel (exponentialHeight (n+1)) A) (hb : ¬ BitSingular (minorAt i A))
     (hshort : Short (minorAt i A) (cross (headRow (relabel (moveFirst i) A)))) :
     DeepSquare (minorAt i A) := by
   let e := moveFirst i

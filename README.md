@@ -65,12 +65,6 @@ singular matrices with no such pair.
   zero-one singularity with an integer kernel vector of nonzero height
   at most $2^{\lfloor\sqrt n/2^{20}\rfloor}$ is bounded above by
   $(9/20)^n+(1/4)^n$. Height here is the largest absolute coordinate.
-- [IntegralKernel](Bernoulli/IntegralKernel.lean) and [Minor](Bernoulli/Minor.lean)
-  give an integral factorization of the adjugate in corank one.
-  [Deep](Bernoulli/Deep.lean) restricts the truncated criterion to cores
-  whose nonzero determinant is divisible by a square larger than
-  $2^{2\lfloor\sqrt{n+1}/2^{20}\rfloor}/(2(n+1))$. The loss in the
-  mean is at most $(9/10)^{n+1}+(1/2)^{n+1}$ for sufficiently large $n$.
 - [Levels](Bernoulli/Levels.lean) through [AmplifyMass](Bernoulli/AmplifyMass.lean)
   prove a weighted sumset inequality over prime fields, including a bound
   on the total loss when it is applied along successive coordinates.
@@ -86,6 +80,20 @@ singular matrices with no such pair.
   range and for side length $h\ge40000m$, the bound is $2\cdot4^h$.
   [BothKernels](Bernoulli/BothKernels.lean) applies it to the two kernel
   conditions $Zy=0$ and $Z^Tx=0$ on one and the same matrix.
+- [Domination](Bernoulli/Domination.lean) through [Charge](Bernoulli/Charge.lean)
+  use the joint kernel estimate on one square cross block. The equations
+  in all outside rows are unchanged when the block is resampled.
+  [ExponentialHeight](Bernoulli/ExponentialHeight.lean) extends the
+  integer height cutoff to $2^{\lfloor n/2^{36}\rfloor}$ with the same
+  probability bound $(9/20)^n+(1/4)^n$. For support larger than $n/128$,
+  even the sum of the atom probabilities with arbitrary vector-dependent
+  right hand sides is at most $(1/4)^n$.
+- [IntegralKernel](Bernoulli/IntegralKernel.lean) and [Minor](Bernoulli/Minor.lean)
+  give an integral factorization of the adjugate in corank one.
+  [Deep](Bernoulli/Deep.lean) restricts the truncated criterion to cores
+  whose nonzero determinant is divisible by a square larger than
+  $2^{2\lfloor(n+1)/2^{36}\rfloor}/(2(n+1))$. The loss in the
+  mean is at most $(9/10)^{n+1}+(1/2)^{n+1}$ for sufficiently large $n$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

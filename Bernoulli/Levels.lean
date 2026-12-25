@@ -1,6 +1,6 @@
 module
 
-public import Bernoulli.Deep
+public import Bernoulli.SmallKernel
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

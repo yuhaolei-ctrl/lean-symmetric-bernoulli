@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.BothKernels
+public import Bernoulli.Deep

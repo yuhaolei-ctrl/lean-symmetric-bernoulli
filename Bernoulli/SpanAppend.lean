@@ -1,6 +1,6 @@
 module
 
-public import Bernoulli.Deep
+public import Bernoulli.SmallKernel
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!

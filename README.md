@@ -33,6 +33,13 @@ singular matrices with no such pair.
   of a singular extension at a fixed index, with an invertible core
   and an arbitrary test on the new column, is exactly the expected
   admissible column count times $2^{-(n+1)}$ for a core of size $n$.
+- [Kernel](Bernoulli/Kernel.lean), [Hit](Bernoulli/Hit.lean),
+  [HitProbability](Bernoulli/HitProbability.lean) and
+  [Descent](Bernoulli/Descent.lean) reduce the full upper-bound question to
+  corank one. For corank at least two, at most a quarter of new columns
+  can be orthogonal to the whole kernel. Each of the others decreases
+  corank by exactly one and preserves the row exclusions. A finite
+  induction on the corank cutoff gives the reduction.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

@@ -5,6 +5,7 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 
 public import Mathlib.Analysis.Asymptotics.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # Symmetric Bernoulli matrices
@@ -77,6 +78,22 @@ def BitSingular {ι : Type} [Fintype ι] [DecidableEq ι] (B : Sample ι) : Prop
 def Exceptional {ι : Type} [Fintype ι] [DecidableEq ι] (B : Sample ι) : Prop :=
   BitSingular B ∧ ¬TrivialRows B
 
+/-- Real null space of the zero-one matrix. -/
+noncomputable def nullSpace {ι : Type} [Fintype ι] (B : Sample ι) :
+    Submodule ℝ (ι → ℝ) := LinearMap.ker (bits B).mulVecLin
+
+/-- Real corank of the zero-one matrix. -/
+noncomputable def corank {ι : Type} [Fintype ι] (B : Sample ι) : ℕ :=
+  Module.finrank ℝ (nullSpace B)
+
+/-- Probability of nontrivial singularity with corank exactly one. -/
+noncomputable def simpleProb (n : ℕ) : ℝ :=
+  prob (fun B : Sample (Fin n) => Exceptional B ∧ corank B = 1)
+
+/-- Probability of a nontrivial singularity of corank at most `k`. -/
+noncomputable def truncated (n k : ℕ) : ℝ :=
+  prob (fun B : Sample (Fin n) => Exceptional B ∧ corank B ≤ k)
+
 /-- Contribution of equal or opposite rows, both signs combined. -/
 theorem repeated_asymptotic : Tendsto (fun n => d n / scale n) atTop (𝓝 1) := by
   sorry
@@ -99,6 +116,17 @@ theorem singular_bit_prob (n : ℕ) :
 /-- Under the same reduction the two exclusions agree as well. -/
 theorem residual_bit_prob (n : ℕ) :
     r (n+1) = prob (Exceptional (ι := Fin n)) := by
+  sorry
+
+/-- A finite recursion obtained by adding a row and its matching column. -/
+theorem corank_recursion (n k : ℕ) :
+    truncated n (k+1) ≤ simpleProb n + (4/3 : ℝ) * truncated (n+1) k := by
+  sorry
+
+/-- Only corank one in the binary model need be controlled. -/
+theorem main_iff_simple :
+    Tendsto (fun n => p n / scale n) atTop (𝓝 1) ↔
+      Tendsto (fun n => simpleProb n / scale n) atTop (𝓝 0) := by
   sorry
 
 end Bernoulli

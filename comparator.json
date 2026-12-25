@@ -6,7 +6,9 @@
     "Bernoulli.singular_lower",
     "Bernoulli.main_iff_littleO",
     "Bernoulli.singular_bit_prob",
-    "Bernoulli.residual_bit_prob"
+    "Bernoulli.residual_bit_prob",
+    "Bernoulli.corank_recursion",
+    "Bernoulli.main_iff_simple"
   ],
   "definition_names": [],
   "permitted_axioms": [

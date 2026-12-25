@@ -169,6 +169,18 @@ singular matrices with no such pair.
   and every fixed symmetric integral shift $T$ of order $n+1$,
   the probability that some prime $q$ in $[H+2,2^{\lfloor n/C\rfloor}]$
   satisfies $q^2\mid\det(B+T)$ is at most $4/H$.
+- [SmoothCount](Bernoulli/SmoothCount.lean) encodes the prime exponents
+  of smooth integers in successive parity layers. [Dictionary](Bernoulli/Dictionary.lean)
+  rules out primitive null vectors with all but a sixteenth of their
+  coordinates in a fixed set of smooth integers times bounded factors,
+  outside an error of at most $(9/20)^n+4^{-n}$ for nontrivial samples.
+  [LargeCount](Bernoulli/LargeCount.lean) and
+  [LargeTail](Bernoulli/LargeTail.lean) prove an equivalent criterion.
+  Only count fresh admissible columns on cores whose determinant has a
+  prime square divisor with prime at least $L(n)$, where $L(n)/n\to\infty$.
+  One may further require either a prime square above the sieve range
+  or more than $(n+1)^3$ fresh admissible columns. The remaining mean
+  must be $o(n^2)$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

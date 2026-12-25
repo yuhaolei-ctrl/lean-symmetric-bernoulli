@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.SquareSieve
+public import Bernoulli.LargeTail

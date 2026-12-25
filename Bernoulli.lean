@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.Reduction
+public import Bernoulli.Exponential

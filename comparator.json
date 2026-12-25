@@ -16,7 +16,8 @@
     "Bernoulli.sparse_exp",
     "Bernoulli.main_iff_fresh",
     "Bernoulli.low_kernel_linear",
-    "Bernoulli.main_iff_deep"
+    "Bernoulli.main_iff_deep",
+    "Bernoulli.singular_exponential"
   ],
   "definition_names": [],
   "permitted_axioms": [

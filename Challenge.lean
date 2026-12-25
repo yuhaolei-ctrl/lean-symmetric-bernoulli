@@ -288,4 +288,9 @@ theorem main_iff_deep :
       Tendsto (fun n => deepAvg n / ((n:ℝ)+1)) atTop (𝓝 0) := by
   sorry
 
+/-- Explicit exponential upper bound in the original sign model. -/
+theorem singular_exponential :
+    ∀ᶠ n : ℕ in atTop, p n ≤ (1/2:ℝ)^(n/2199023255552) := by
+  sorry
+
 end Bernoulli

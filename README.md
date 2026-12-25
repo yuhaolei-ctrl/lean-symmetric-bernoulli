@@ -80,6 +80,12 @@ singular matrices with no such pair.
   the probability of membership with nonzero probability $1/4$ per
   coordinate is bounded by $(1000/1001)^k$ times the analogous probability
   for $1/64$, plus $2^{-2mk}$.
+- [SpanAppend](Bernoulli/SpanAppend.lean) through [Moment](Bernoulli/Moment.lean)
+  bound the fourth moment of the kernel size of a square matrix $Z$ of
+  independent lazy signs with nonzero probability $1/4$. In the same field
+  range and for side length $h\ge40000m$, the bound is $2\cdot4^h$.
+  [BothKernels](Bernoulli/BothKernels.lean) applies it to the two kernel
+  conditions $Zy=0$ and $Z^Tx=0$ on one and the same matrix.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

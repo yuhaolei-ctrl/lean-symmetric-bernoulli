@@ -23,7 +23,7 @@ def Eligible (a b H c t : ℕ) (L : Grid (Fin n)) : Prop :=
   8 * logSq L ≤ (t:ℝ) * Real.log a ∧ charge a L ≤ (t:ℝ) * Real.log b
 
 def LowIsotropic (a b H m k K c : ℕ) (A : Sample (Fin n)) : Prop :=
-  ¬BitSingular A ∧ ∃ (L : Grid (Fin n)) (t : ℕ), Isotropic (bits A)⁻¹ L ∧
+  ¬BitSingular A ∧ ∃ (L : Grid (Fin n)) (t : ℕ), Nearly (bits A)⁻¹ L t ∧
     Eligible a b H c t L ∧
     100000000 * overhead n b m k K ≤ (t:ℝ) ∧
     200000000 * (t:ℝ) * Real.log (2*(H:ℝ)+1) ≤ n

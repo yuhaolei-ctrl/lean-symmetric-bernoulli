@@ -20,7 +20,7 @@ include w
 theorem record {L : Grid (Fin n)} (hg : Generated L 2)
     (hr : (n:ℝ) ≤ finrank ℤ L * ((2:ℝ)^u)^2)
     (hh : logSq L ≤ heightCost n (finrank ℤ L) 1 (5*u) l) :
-    ∃ t, Eligible (firstPrice u) (secondPrice u) 2 u t L ∧
+    ∃ t, finrank ℤ L ≤ 20000000000 * t ∧ Eligible (firstPrice u) (secondPrice u) 2 u t L ∧
       100000000 * overhead n (secondPrice u) (priceDigits u) (l/16) (ruleRadius l u) ≤ (t:ℝ) ∧
       200000000 * (t:ℝ) * Real.log (2*((2:ℕ):ℝ)+1) ≤ n := by
   let r := finrank ℤ L
@@ -46,7 +46,7 @@ theorem record {L : Grid (Fin n)} (hg : Generated L 2)
   have hr0 := Nat.cast_nonneg (α := ℝ) r
   have h8 := mul_le_mul_of_nonneg_right h2 hu
   change logSq L ≤ 250 * (r:ℝ) * u at h4
-  refine ⟨t,⟨hg,Nat.div_le_self _ _,by unfold t; omega,?_,?_⟩,?_,?_⟩
+  refine ⟨t,ht,⟨hg,Nat.div_le_self _ _,by unfold t; omega,?_,?_⟩,?_,?_⟩
   · linarith only [h4,h8,mul_le_mul_of_nonneg_left h5 ht0,mul_nonneg ht0 hu]
   · change logSq L + (r:ℝ) * Real.log (firstPrice u) ≤ _
     linarith only [h4,h8,mul_le_mul_of_nonneg_left h6 hr0,

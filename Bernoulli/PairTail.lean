@@ -35,8 +35,8 @@ theorem pair_tail (w : Window n l u) :
     exact w.loss_lt hH hj'
   obtain ⟨L,hl,hg,_,hr,hh⟩ := many_pairings (5*u) (5*u) h hi hx hp hn hs
   rw [Fintype.card_fin] at hr hh
-  obtain ⟨t,he,ho,ht⟩ := w.record hg (w.retained hH hj' hr) hh
-  exact ⟨ha,L,t,hl,he,ho,ht⟩
+  obtain ⟨t,_,he,ho,ht⟩ := w.record hg (w.retained hH hj' hr) hh
+  exact ⟨ha,L,t,hl.nearly t,he,ho,ht⟩
 
 theorem pair_tail_eventually {D : ℕ} (hD : 1 ≤ D) :
     ∀ᶠ n : ℕ in atTop, let u := D * digits (digits n)

@@ -267,6 +267,7 @@ singular matrices with no such pair.
   [SimpleBranch](Bernoulli/SimpleBranch.lean) bounds the logarithm of
   the count of short integral quadratic values by $2n/2^u+3\log g$
   outside a specified exceptional event.
+- [BranchEstimate](Bernoulli/BranchEstimate.lean) and [WordGain](Bernoulli/WordGain.lean) give a simultaneous bound with a factor of the binary length of the dimension. For a nonsingular bit matrix let `F` count short binary columns with integral inverse quadratic form and let `g` be the index remaining after adjoining any one integer column. For the parameters of [Window](Bernoulli/Window.lean), if `2^u log F ≥ 2n` then `l log F < 1.6 × 10^18 log g` except on a set of probability at most `(1+(n+1)^2) 2^(-nu)`. A single labeling controls all digit sums in a large cluster.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

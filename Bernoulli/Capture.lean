@@ -52,9 +52,15 @@ def Captured [DecidableEq I] (a b H t d : ℕ) (A : Sample I) : Prop :=
     charge b (recover a x) ≤ 2 * (d:ℝ) * Real.log b ∧
     d/2 ≤ defect (normalForm (recover a x) (bits A))
 
+def Nearly (Q : Matrix I I ℝ) (L : Grid I) (t : ℕ) : Prop :=
+  ∃ V ≤ L, Isotropic Q V ∧ 8 * (finrank ℤ L - finrank ℤ V) ≤ t
+
+theorem Isotropic.nearly {Q : Matrix I I ℝ} (h : Isotropic Q L) (t : ℕ) :
+    Nearly Q L t := ⟨L,le_rfl,h,by omega⟩
+
 theorem capture [DecidableEq I] {A : Sample I} (hA : ¬BitSingular A)
     (ha : 0 < a) (hp : 0 < Real.log a) (hb : 0 ≤ Real.log b)
-    (hl : Isotropic (bits A)⁻¹ L) (hg : Generated L H) (ht : t ≤ finrank ℤ L)
+    (hl : Nearly (bits A)⁻¹ L t) (hg : Generated L H) (ht : t ≤ finrank ℤ L)
     (hh : 8 * logSq L ≤ (t:ℝ) * Real.log a) (hc : charge a L ≤ (t:ℝ) * Real.log b) :
     ∃ d, t ≤ d ∧ 3*d ≤ 2 * Fintype.card I ∧ Captured a b H t d A := by
   obtain ⟨x,hx,hy,hi⟩ := tuple_exists hg ht
@@ -63,8 +69,13 @@ theorem capture [DecidableEq I] {A : Sample I} (hA : ¬BitSingular A)
   have hs : span ℤ (Set.range x) ≤ L := span_le.mpr (Set.range_subset_iff.mpr hx)
   have ht' : t ≤ finrank ℤ U := tuple_rank (fun j => hm.1 (subset_span ⟨j,rfl⟩)) hi
   have hv := intersection_large ha hp hm hs hh ht'
-  have hq : Isotropic (bits A)⁻¹ (U ⊓ L) := fun v h w g => hl v h.2 w g.2
-  have hd := normal_drop hA hq (show U ⊓ L ≤ U from inf_le_left)
+  obtain ⟨V,hV,hi',hd'⟩ := hl
+  have hq : Isotropic (bits A)⁻¹ (U ⊓ V) := fun v h w g => hi' v h.2 w g.2
+  have h1 := (volume_submod hm.2.1 V).1
+  have h2 := (volume_submod hm.2.1 L).1
+  have h3 : finrank ℤ (U ⊔ V : Grid I) ≤ finrank ℤ (U ⊔ L : Grid I) :=
+    Submodule.finrank_mono (sup_le_sup_left hV U)
+  have hd := normal_drop hA hq (show U ⊓ V ≤ U from inf_le_left)
   have hr := rank_defect (normalForm U (bits A))
   rw [Fintype.card_fin] at hr
   have := normal_rank U

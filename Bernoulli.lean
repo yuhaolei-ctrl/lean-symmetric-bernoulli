@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.RestrictionTail
+public import Bernoulli.FixedBound

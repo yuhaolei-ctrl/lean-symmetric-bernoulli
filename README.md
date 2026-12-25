@@ -129,6 +129,13 @@ singular matrices with no such pair.
   same two tail bounds for restrictions to fixed rational subspaces,
   with $n$ the dimension of the subspace. Neither the ambient dimension
   nor the heights of the chosen generators enter these estimates.
+- [FixedQuad](Bernoulli/FixedQuad.lean) through [FixedBound](Bernoulli/FixedBound.lean)
+  prove that the probability that $B$ is invertible and
+  $y^T B^{-1}y=t$ is at most $2^{-\lfloor n/2^{42}\rfloor}$ for all
+  sufficiently large $n$, uniformly over nonzero integral vectors $y$
+  and real targets $t$. Here $B$ is the symmetric zero-one model.
+  An integer identity identifies a common target after reduction,
+  without a height bound on either input.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

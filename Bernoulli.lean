@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.LargeTail
+public import Bernoulli.HardLimit

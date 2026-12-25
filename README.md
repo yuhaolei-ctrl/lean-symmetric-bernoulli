@@ -181,6 +181,21 @@ singular matrices with no such pair.
   One may further require either a prime square above the sieve range
   or more than $(n+1)^3$ fresh admissible columns. The remaining mean
   must be $o(n^2)$.
+- [Dissociation](Bernoulli/Dissociation.lean) and
+  [GiantAtom](Bernoulli/GiantAtom.lean) give a deterministic bound.
+  If the order-$n$ bit core is invertible over the reals and $v$ is
+  nonzero in its kernel modulo a prime $q>(n+1)^{4k}$, then each atom
+  of the random bit sum with coefficients $v_i$ is at most $2^{-k}$.
+  [GiantPath](Bernoulli/GiantPath.lean) and [GiantDecay](Bernoulli/GiantDecay.lean)
+  bound the probability of a modular kernel with a zero coordinate at
+  **any** prime above the exponential cutoff by $\exp(-\Omega(n/\log n))$.
+  [TwoCases](Bernoulli/TwoCases.lean) and [HardLimit](Bernoulli/HardLimit.lean)
+  reduce the leading term to nontrivial corank-one bit matrices of order
+  $N$ with at least $N/64$ coordinates carrying distinct private primes
+  above that cutoff, or at least $N/64$ deletions leaving invertible cores
+  with a large prime square and more than $N^3$ fresh admissible columns.
+  A private prime divides the given coordinate of the primitive generator
+  and no other coordinate.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

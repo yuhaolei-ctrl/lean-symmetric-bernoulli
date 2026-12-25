@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.GridPacking
+public import Bernoulli.ManyPairings

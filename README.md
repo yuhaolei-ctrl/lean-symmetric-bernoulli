@@ -219,6 +219,14 @@ singular matrices with no such pair.
   through successive restrictions. [GridPacking](Bernoulli/GridPacking.lean)
   constructs bounded, distinct lattice vectors using binary digits
   at arbitrarily many scales, with an explicit cardinality bound.
+- [PackedHeight](Bernoulli/PackedHeight.lean) bounds the squared
+  covolume using [short coset representatives](Bernoulli/RoundGrid.lean)
+  and a [Gram determinant expansion](Bernoulli/GramMinors.lean).
+  [ManyPairings](Bernoulli/ManyPairings.lean) combines this bound with
+  the principal block lemma. A sufficiently large family of distinct
+  bounded integer vectors with bounded integral pairings for a real
+  bilinear form gives a totally isotropic lattice with explicit rank,
+  generator and height bounds.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

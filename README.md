@@ -213,6 +213,12 @@ singular matrices with no such pair.
   logarithmic loss in selecting a block where every mixed difference
   $M_{ij}-M_{i\ell}-M_{kj}+M_{k\ell}$ is zero. The input is any square
   integer matrix with bounds on the entries and the real rank.
+- [GridSlice](Bernoulli/GridSlice.lean) selects a subset whose
+  differences are spread modulo twice their own integer lattice.
+  The proof keeps [short coset representatives](Bernoulli/CosetStep.lean)
+  through successive restrictions. [GridPacking](Bernoulli/GridPacking.lean)
+  constructs bounded, distinct lattice vectors using binary digits
+  at arbitrarily many scales, with an explicit cardinality bound.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ZeroBlock
+public import Bernoulli.GridPacking

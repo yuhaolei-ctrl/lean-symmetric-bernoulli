@@ -76,8 +76,9 @@ theorem fits_row_unique {v : Unit ⊕ ι → Bool} (hu : Fits T B u) (hv : Fits 
     u = pack (u (inl ())) (cross u) := (pack_cross _).symm
     _ = v := by rw [hd,h,pack_cross]
 
-theorem card_fits (T : Test ι) (B : Sample ι) :
-    Nat.card {u // Fits T B u} = countCols T B := by
+/-- Forget the uniquely determined diagonal bit. -/
+noncomputable def fitsEquiv (T : Test ι) (B : Sample ι) :
+    {u // Fits T B u} ≃ {x // Admissible T B x} := by
   let f : {u // Fits T B u} → {x // Admissible T B x} :=
     fun u => ⟨cross u.val, u.property.admissible⟩
   have hf : Function.Bijective f := by
@@ -86,7 +87,14 @@ theorem card_fits (T : Test ι) (B : Sample ι) :
         (congrArg (fun x : {x // Admissible T B x} => x.val) h))
     · rintro ⟨x,hB,hT,a,ha⟩
       refine ⟨⟨pack a x,hB,hT,(bit_border_singular hB).mpr ha⟩,rfl⟩
-  exact Nat.card_congr (Equiv.ofBijective f hf)
+  exact Equiv.ofBijective f hf
+
+@[simp] theorem fitsEquiv_apply (T : Test ι) (B : Sample ι) (u : {u // Fits T B u}) :
+    (fitsEquiv T B u).val = cross u.val := rfl
+
+theorem card_fits (T : Test ι) (B : Sample ι) :
+    Nat.card {u // Fits T B u} = countCols T B :=
+  Nat.card_congr (fitsEquiv T B)
 
 theorem prob_fits (T : Test ι) (B : Sample ι) :
     prob (Fits T B) = (1/2 : ℝ)^(Fintype.card ι + 1) * countCols T B := by

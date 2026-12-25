@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.Descent
+public import Bernoulli.WeightedCount

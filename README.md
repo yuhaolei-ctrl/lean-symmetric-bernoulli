@@ -40,6 +40,14 @@ singular matrices with no such pair.
   can be orthogonal to the whole kernel. Each of the others decreases
   corank by exactly one and preserves the row exclusions. A finite
   induction on the corank cutoff gives the reduction.
+- [Pivot](Bernoulli/Pivot.lean), [Weights](Bernoulli/Weights.lean) and
+  [WeightedCount](Bernoulli/WeightedCount.lean) identify the exact
+  remaining first moment. For an invertible zero-one core $B$, sum
+  $1/(1+\Vert B^{-1}x\Vert_2^2)$ over zero-one columns $x$ other
+  than zero and the old columns, subject to $x^T B^{-1}x$ being a bit.
+  Take zero on singular cores. Write $W_n$ for the uniform average.
+  The nontrivial corank-one probability in order $n+1$ equals
+  $(n+1)2^{-n-1}W_n$. Thus the target is equivalent to $W_n=o(n)$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

@@ -6,6 +6,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Symmetric Bernoulli matrices
@@ -94,6 +95,63 @@ noncomputable def simpleProb (n : ℕ) : ℝ :=
 noncomputable def truncated (n k : ℕ) : ℝ :=
   prob (fun B : Sample (Fin n) => Exceptional B ∧ corank B ≤ k)
 
+open Matrix
+
+/-- The real zero-one vector given by a bit string. -/
+def colVec {ι : Type} (x : ι → Bool) : ι → ℝ := fun i => bit (x i)
+
+/-- Coordinates of the new column in the basis given by the old columns.
+Used with the explicit condition that the core is invertible. -/
+noncomputable def solveCol {ι : Type} [Fintype ι] [DecidableEq ι]
+    (B : Sample ι) (x : ι → Bool) : ι → ℝ := (bits B)⁻¹ *ᵥ colVec x
+
+/-- The required diagonal entry for a singular extension of an invertible core. -/
+noncomputable def quad {ι : Type} [Fintype ι] [DecidableEq ι]
+    (B : Sample ι) (x : ι → Bool) : ℝ := colVec x ⬝ᵥ solveCol B x
+
+/-- An original column, in bit coordinates. -/
+def oldCol {ι : Type} (B : Sample ι) (i j : ι) : Bool := B s(j,i)
+
+/-- Column is nonzero and differs from all actual columns. -/
+def Fresh {ι : Type} (B : Sample ι) (x : ι → Bool) : Prop :=
+  x ≠ (fun _ => false) ∧ ∀ i, x ≠ oldCol B i
+
+/-- A test applied to an exposed column. -/
+abbrev Test (ι : Type) := Sample ι → (ι → Bool) → Prop
+
+/-- Allowed new columns have a bit-valued form and an invertible core. -/
+def Admissible {ι : Type} [Fintype ι] [DecidableEq ι]
+    (T : Test ι) (B : Sample ι) (x : ι → Bool) : Prop :=
+  ¬BitSingular B ∧ T B x ∧ ∃ a, bit a = quad B x
+
+/-- Real-valued indicator of a proposition. -/
+noncomputable def ind (P : Prop) : ℝ := by
+  classical
+  exact if P then 1 else 0
+
+/-- Uniform mean on a finite set. -/
+noncomputable def mean {Ω : Type} [Fintype Ω] (f : Ω → ℝ) : ℝ :=
+  (∑ x, f x) / (Nat.card Ω : ℝ)
+
+/-- Squared Euclidean norm, in the original coordinates. -/
+def energy {ι : Type} [Fintype ι] (v : ι → ℝ) : ℝ := ∑ i, v i ^ 2
+
+/-- Reciprocal of the squared length of the kernel vector normalized
+to have new coordinate 1. -/
+noncomputable def colWeight {ι : Type} [Fintype ι] [DecidableEq ι]
+    (B : Sample ι) (x : ι → Bool) : ℝ :=
+  1 / (1 + energy (solveCol B x))
+
+/-- Sum over new, nonzero, admissible columns, weighted by the squared
+mass of the new coordinate in the normalized kernel vector. -/
+noncomputable def weightedCols {ι : Type} [Fintype ι] [DecidableEq ι]
+    (B : Sample ι) : ℝ :=
+  ∑ x : ι → Bool, ind (Admissible Fresh B x) * colWeight B x
+
+/-- Expected weighted count on a uniform core of order `n`. -/
+noncomputable def weightedAvg (n : ℕ) : ℝ :=
+  mean (weightedCols (ι := Fin n))
+
 /-- Contribution of equal or opposite rows, both signs combined. -/
 theorem repeated_asymptotic : Tendsto (fun n => d n / scale n) atTop (𝓝 1) := by
   sorry
@@ -127,6 +185,17 @@ theorem corank_recursion (n k : ℕ) :
 theorem main_iff_simple :
     Tendsto (fun n => p n / scale n) atTop (𝓝 1) ↔
       Tendsto (fun n => simpleProb n / scale n) atTop (𝓝 0) := by
+  sorry
+
+/-- Exact mean formula for simple nontrivial singularities. -/
+theorem simple_weighted_formula (n : ℕ) :
+    simpleProb (n+1) = ((n:ℝ)+1) * (1/2 : ℝ)^(n+1) * weightedAvg n := by
+  sorry
+
+/-- The open target is equivalent to a sublinear first moment. -/
+theorem main_iff_weighted :
+    Tendsto (fun n => p n / scale n) atTop (𝓝 1) ↔
+      Tendsto (fun n => weightedAvg n / ((n:ℝ)+1)) atTop (𝓝 0) := by
   sorry
 
 end Bernoulli

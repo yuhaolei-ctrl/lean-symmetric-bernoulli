@@ -71,6 +71,15 @@ singular matrices with no such pair.
   whose nonzero determinant is divisible by a square larger than
   $2^{2\lfloor\sqrt{n+1}/2^{20}\rfloor}/(2(n+1))$. The loss in the
   mean is at most $(9/10)^{n+1}+(1/2)^{n+1}$ for sufficiently large $n$.
+- [Levels](Bernoulli/Levels.lean) through [AmplifyMass](Bernoulli/AmplifyMass.lean)
+  prove a weighted sumset inequality over prime fields, including a bound
+  on the total loss when it is applied along successive coordinates.
+  [Phase](Bernoulli/Phase.lean) through [PivotCost](Bernoulli/PivotCost.lean)
+  apply this to independent lazy random signs. For a subspace of
+  codimension $k$ over a prime field of order $2^{4m}\le q\le 2^{5m}$,
+  the probability of membership with nonzero probability $1/4$ per
+  coordinate is bounded by $(1000/1001)^k$ times the analogous probability
+  for $1/64$, plus $2^{-2mk}$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

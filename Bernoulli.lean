@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.Deep
+public import Bernoulli.PivotCost

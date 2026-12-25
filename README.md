@@ -122,6 +122,13 @@ singular matrices with no such pair.
   $2^{-n\lfloor k/200000\rfloor}$. For symmetric integral shifts
   and sufficiently large $n$, a second bound is
   $2^{-\lfloor nk/2^{60}\rfloor}$, valid also at small positive $k$.
+- [LatticeStep](Bernoulli/LatticeStep.lean) and [Saturation](Bernoulli/Saturation.lean)
+  enlarge an integral column lattice until the generators retain full
+  column rank modulo every prime. [PrincipalBits](Bernoulli/PrincipalBits.lean)
+  through [RestrictionTail](Bernoulli/RestrictionTail.lean) then prove the
+  same two tail bounds for restrictions to fixed rational subspaces,
+  with $n$ the dimension of the subspace. Neither the ambient dimension
+  nor the heights of the chosen generators enter these estimates.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

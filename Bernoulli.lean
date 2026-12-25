@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.IsotropicTail
+public import Bernoulli.PairTail

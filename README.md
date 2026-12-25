@@ -246,6 +246,13 @@ singular matrices with no such pair.
   isotropy to a rank drop on the orthogonal complement. Combining the
   two gives [IsotropicTail](Bernoulli/IsotropicTail.lean), a probability
   bound that permits the lattice to depend on the random matrix.
+- [PairTail](Bernoulli/PairTail.lean) specializes this estimate to
+  all sets of distinct ternary vectors with bounded integral mutual
+  pairings for the inverse of the bit matrix. For binary length
+  $\ell$ of $n$ and $u$ a fixed positive integer multiple of the
+  binary length of $\ell$, the probability of a set of size at least
+  $\exp(n/2^u)$ with all pairings bounded by $n/2^{110u}$ in absolute
+  value is at most $(n+1)^2 2^{-nu}$ for sufficiently large $n$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

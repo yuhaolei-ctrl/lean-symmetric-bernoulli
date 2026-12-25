@@ -136,6 +136,15 @@ singular matrices with no such pair.
   and real targets $t$. Here $B$ is the symmetric zero-one model.
   An integer identity identifies a common target after reduction,
   without a height bound on either input.
+- [Thin](Bernoulli/Thin.lean), [NarrowArc](Bernoulli/NarrowArc.lean) and
+  [Peaked](Bernoulli/Peaked.lean) control all nonzero solutions of a
+  shifted system with an anomalously large Fourier coefficient. The
+  count works even when the selected sumset fills the prime field.
+- [FlatLinear](Bernoulli/FlatLinear.lean) gives near-uniformity of dot
+  products after fixing a small block of bits. [UniformVariance](Bernoulli/UniformVariance.lean)
+  and [QuadUniform](Bernoulli/QuadUniform.lean) turn this into a centered
+  variance estimate for the inverse quadratic form. The test on the
+  invertible core may be arbitrary.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

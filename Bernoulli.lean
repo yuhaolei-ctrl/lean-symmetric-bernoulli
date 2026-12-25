@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.FixedBound
+public import Bernoulli.QuadUniform

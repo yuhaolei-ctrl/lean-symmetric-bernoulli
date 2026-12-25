@@ -88,7 +88,7 @@ theorem mod_fiber_alphabet (V : Finset (ι → ZMod q)) (A : Finset (ZMod q)) (h
     (hu : ∀ v ∈ V, ∀ i, v i ∈ A) (he : ∀ v ∈ V, ∀ w ∈ V, ∀ i ∈ I ∪ J, v i = w i)
     (hs : ∀ v ∈ V, ∀ i ∉ I ∪ J, Near (walk v S) (v i))
     {w : ι → ZMod q} (hw : w ∈ V) (h0 : ∃ i ∉ I ∪ J, w i ≠ 0)
-    (hrich : 2 < (q:ℝ) * collision (walk w univ)) :
+    (hrich : 2 < (q:ℝ) * collision (walk w S)) :
     (#V:ℝ) * (collision (walk w S)) ^ #((I ∪ J)ᶜ) ≤ (1/1024:ℝ) ^ #((I ∪ J)ᶜ) := by
   let D := alphabet A (walk w S)
   have hd (v : ι → ZMod q) (hv : v ∈ V) (i : ι) (hi : i ∉ I ∪ J) : v i ∈ D := by
@@ -107,7 +107,38 @@ theorem mod_fiber_alphabet (V : Finset (ι → ZMod q)) (A : Finset (ZMod q)) (h
     _ ≤ _ := by
       rw [← mul_pow]
       exact pow_le_pow_left₀ (mul_nonneg (Nat.cast_nonneg _) (collision_nonneg _))
-        (mod_alphabet_bound (walk w S) A hc (hrich.trans_le
-          (mul_le_mul_of_nonneg_left (walk_antitone w (subset_univ S)) (by positivity)))) _
+        (mod_alphabet_bound (walk w S) A hc hrich) _
+
+/-- Each fiber with many unrecorded coordinates has large collision
+probabilities throughout, or a small enough set of possible words. -/
+def Controlled (V : Finset (ι → ZMod q)) : Prop :=
+  ∀ W ⊆ V, ∀ S : Finset ι, Fintype.card ι ≤ 2 * #(Sᶜ) →
+    (∀ v ∈ W, ∀ w ∈ W, ∀ i ∈ S, v i = w i) →
+    (∀ v ∈ W, 2 < (q:ℝ) * collision (walk v univ)) ∨
+      (#W:ℝ) ≤ ((q:ℝ)/2048) ^ #(Sᶜ)
+
+theorem Controlled.subset {V U : Finset (ι → ZMod q)} (h : Controlled V)
+    (hu : U ⊆ V) : Controlled U :=
+  fun W hw => h W (hw.trans hu)
+
+theorem controlled_fiber (V : Finset (ι → ZMod q)) (hc : Controlled V)
+    {S U : Finset ι} (hS : S ⊆ U) (hn : Fintype.card ι ≤ 2 * #(Uᶜ))
+    (he : ∀ v ∈ V, ∀ w ∈ V, ∀ i ∈ U, v i = w i)
+    (hs : ∀ v ∈ V, ∀ i ∉ U, Near (walk v S) (v i))
+    {w : ι → ZMod q} (hw : w ∈ V) (h0 : ∃ i ∉ U, w i ≠ 0) :
+    (#V:ℝ) * (collision (walk w S)) ^ #(Uᶜ) ≤ (1/1024:ℝ) ^ #(Uᶜ) := by
+  by_cases hr : 2 < (q:ℝ) * collision (walk w S)
+  · simpa only [union_empty] using
+      mod_fiber_alphabet V univ (mem_univ 0) (I := U) (J := ∅) (S := S)
+        (by simpa only [union_empty] using hS) (fun _ _ _ => mem_univ _)
+        (by simpa only [union_empty] using he) (by simpa only [union_empty] using hs) hw
+        (by simpa only [union_empty] using h0) hr
+  rcases hc V (Subset.refl V) U hn he with h|h
+  · exact (hr ((h w hw).trans_le (mul_le_mul_of_nonneg_left
+      (walk_antitone w (subset_univ S)) (by positivity)))).elim
+  refine (mul_le_mul_of_nonneg_right h (pow_nonneg (collision_nonneg _) _)).trans ?_
+  rw [← mul_pow]
+  exact pow_le_pow_left₀ (mul_nonneg (by positivity) (collision_nonneg _))
+    (by linarith only [not_lt.mp hr]) _
 
 end Bernoulli

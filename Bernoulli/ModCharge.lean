@@ -54,8 +54,8 @@ theorem mod_inside_probability (e : I ≃ J) (hd : Disjoint I J) (v z : ι → Z
 
 theorem mod_charge_fiber (V : Finset (ι → ZMod q)) (z : (ι → ZMod q) → ι → ZMod q)
     (e : I ≃ J) (hd : Disjoint I J) (hl : L ⊆ I) (hr : R ⊆ J)
-    (p : Address q I) (ha : ∀ v ∈ V, modAddress e v = p)
-    (hu : ∀ v ∈ V, 2 < (q:ℝ) * collision (walk v univ)) (hs : ∀ v ∈ V, Selected L R v)
+    (hn : Fintype.card ι ≤ 2 * #((I ∪ J)ᶜ)) (p : Address q I) (ha : ∀ v ∈ V, modAddress e v = p)
+    (hu : Controlled V) (hs : ∀ v ∈ V, Selected L R v)
     (h0 : ∀ v ∈ V, ∃ i ∉ I ∪ J, v i ≠ 0) :
     ∑ v ∈ V, prob (Equations v (z v)) ≤
       (1/1024:ℝ)^#((I ∪ J)ᶜ) * addressCost p := by
@@ -80,22 +80,22 @@ theorem mod_charge_fiber (V : Finset (ι → ZMod q)) (z : (ι → ZMod q) → �
       apply mul_le_mul_of_nonneg_right _ hc
       rcases le_total (collision (walk w L)) (collision (walk w R)) with h|h
       · rw [max_eq_right h]
-        exact mod_fiber_alphabet V univ (mem_univ 0) (hr.trans subset_union_right) (fun _ _ _ => mem_univ _) he
-          (fun v hv i hi => (hs' v hv i hi).2) hw (h0 w hw) (hu w hw)
+        exact controlled_fiber V hu (hr.trans subset_union_right) hn he
+          (fun v hv i hi => (hs' v hv i hi).2) hw (h0 w hw)
       · rw [max_eq_left h]
-        exact mod_fiber_alphabet V univ (mem_univ 0) (hl.trans subset_union_left) (fun _ _ _ => mem_univ _) he
-          (fun v hv i hi => (hs' v hv i hi).1) hw (h0 w hw) (hu w hw)
+        exact controlled_fiber V hu (hl.trans subset_union_left) hn he
+          (fun v hv i hi => (hs' v hv i hi).1) hw (h0 w hw)
 
-theorem mod_charge_selection {m l : ℕ} (h : FieldRange q m) (hn : 2*l ≤ Fintype.card ι)
+theorem mod_charge_selection {m l : ℕ} (h : FieldRange q m) (hn : 4*l ≤ Fintype.card ι)
     (hk : 40000*m ≤ l)
     (V : Finset (ι → ZMod q)) (z : (ι → ZMod q) → ι → ZMod q)
     (hd : Disjoint L R) (hl : #L ≤ l) (hr : #R ≤ l)
-    (hu : ∀ v ∈ V, 2 < (q:ℝ) * collision (walk v univ)) (hs : ∀ v ∈ V, Selected L R v)
+    (hu : Controlled V) (hs : ∀ v ∈ V, Selected L R v)
     (h0 : ∀ v ∈ V, Outside (2*l) v) :
     ∑ v ∈ V, prob (Equations v (z v)) ≤
       (1/1024:ℝ)^(Fintype.card ι-2*l) * (2 * 4^l) := by
   classical
-  obtain ⟨I,J,hL,hR,hIJ,hi,hj⟩ := pad_disjoint hn hd hl hr
+  obtain ⟨I,J,hL,hR,hIJ,hi,hj⟩ := pad_disjoint (l := l) (by omega) hd hl hr
   have hsize : #(I ∪ J) = 2*l := by rw [card_union_of_disjoint hIJ,hi,hj,two_mul]
   have hsize' : Fintype.card I = l := (Fintype.card_coe I).trans hi
   let e : I ≃ J := Fintype.equivOfCardEq (by simp [hi,hj])
@@ -104,8 +104,8 @@ theorem mod_charge_selection {m l : ℕ} (h : FieldRange q m) (hn : 2*l ≤ Fint
     _ ≤ ∑ p : Address q I, (1/1024:ℝ)^#((I ∪ J)ᶜ) * addressCost p := by
       apply sum_le_sum
       intro p _
-      refine mod_charge_fiber _ z e hIJ hL hR p (fun _ hv => (mem_filter.mp hv).2)
-        (fun _ hv => hu _ (mem_filter.mp hv).1) (fun _ hv => hs _ (mem_filter.mp hv).1) ?_
+      refine mod_charge_fiber _ z e hIJ hL hR (by rw [card_compl,hsize]; omega) p (fun _ hv => (mem_filter.mp hv).2)
+        (hu.subset (filter_subset _ _)) (fun _ hv => hs _ (mem_filter.mp hv).1) ?_
       exact fun _ hv => h0 _ (mem_filter.mp hv).1 _ hsize.le
     _ ≤ _ := by
       rw [← mul_sum,card_compl,hsize]
@@ -115,9 +115,9 @@ theorem mod_charge_selection {m l : ℕ} (h : FieldRange q m) (hn : 2*l ≤ Fint
       exact he
 
 theorem mod_charged_sum {ι : Type} [Fintype ι] [DecidableEq ι] {q m k : ℕ}
-    [Fact q.Prime] (h : FieldRange q m) (hn : 2*k ≤ Fintype.card ι) (hk : 40000*m ≤ k)
+    [Fact q.Prime] (h : FieldRange q m) (hn : 4*k ≤ Fintype.card ι) (hk : 40000*m ≤ k)
     (V : Finset (ι → ZMod q)) (z : (ι → ZMod q) → ι → ZMod q)
-    (hu : ∀ v ∈ V, 2 < (q:ℝ) * collision (walk v univ)) (hc : ∀ v ∈ V, rate^k < collision (walk v univ))
+    (hu : Controlled V) (hc : ∀ v ∈ V, rate^k < collision (walk v univ))
     (h0 : ∀ v ∈ V, Outside (2*k) v) :
     ∑ v ∈ V, prob (Equations v (z v)) ≤
       (4:ℝ)^Fintype.card ι * ((1/1024:ℝ)^(Fintype.card ι-2*k) * (2 * 4^k)) := by
@@ -136,7 +136,7 @@ theorem mod_charged_sum {ι : Type} [Fintype ι] [DecidableEq ι] {q m k : ℕ}
   rintro ⟨I,J⟩ _
   by_cases e : #I < k ∧ #J < k ∧ Disjoint I J
   · exact mod_charge_selection h hn hk _ z e.2.2 e.1.le e.2.1.le
-      (fun _ hv => hu _ (mem_filter.mp hv).1) (fun _ hv => (mem_filter.mp hv).2.2.2.2)
+      (hu.subset (filter_subset _ _)) (fun _ hv => (mem_filter.mp hv).2.2.2.2)
       (fun _ hv => h0 _ (mem_filter.mp hv).1)
   · have hx : V.filter (R (I,J)) = ∅ := by
       apply eq_empty_of_forall_notMem
@@ -173,7 +173,7 @@ theorem rich_atom_sum {m : ℕ} (h : FieldRange q m)
     ∑ v ∈ V, prob (Equations v (z v)) ≤ (1/4:ℝ)^Fintype.card ι := by
   have hk : 40000*m ≤ seedSize m := by unfold seedSize batch; omega
   have hm := h.1
-  exact (mod_charged_sum h (by omega) hk V z (fun _ ha => (hv _ ha).nonsaturated h)
+  exact (mod_charged_sum h (by omega) hk V z (fun _ hw _ _ _ => Or.inl fun _ ha => (hv _ (hw ha)).nonsaturated h)
     (fun _ ha => (hv _ ha).large) (fun v ha S hS => hs v ha S (hS.trans hn))).trans
       (charged_cost (by omega) (by omega))
 

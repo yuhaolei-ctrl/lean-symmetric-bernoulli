@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.QuotientTail
+public import Bernoulli.ProfileStep

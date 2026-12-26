@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ReadyLimit
+public import Bernoulli.TripleReduction

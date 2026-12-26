@@ -292,6 +292,7 @@ singular matrices with no such pair.
   below the full cube from a uniform large-order atom hypothesis and
   a lower bound on the exponent of the modular kernel. The atom
   hypothesis in this lemma is explicit.
+- [FiberPlane](Bernoulli/FiberPlane.lean), [PlaneRows](Bernoulli/PlaneRows.lean), [OrderHeight](Bernoulli/OrderHeight.lean) and [ApartSize](Bernoulli/ApartSize.lean) recover a lattice from a short list of ternary differences. In a large-order modular null vector with a large binary atom, every bounded nonzero multiple admits many subset sums separated even modulo images of bounded lattice vectors.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

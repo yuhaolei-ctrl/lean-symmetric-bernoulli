@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.BranchGap
+public import Bernoulli.ApartSize

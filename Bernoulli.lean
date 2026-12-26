@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.SchurPair
+public import Bernoulli.ColumnPrice

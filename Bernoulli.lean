@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.Middle
+public import Bernoulli.BranchGap

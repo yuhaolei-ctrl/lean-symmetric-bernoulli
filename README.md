@@ -288,6 +288,10 @@ singular matrices with no such pair.
   of short integral columns restricted to
   $2n/2^u\le \log F\le n/10^{320}$, where $u$ is any fixed positive multiple
   of the binary length of the binary length of $n$.
+- [BranchGap](Bernoulli/BranchGap.lean) derives a deterministic gap
+  below the full cube from a uniform large-order atom hypothesis and
+  a lower bound on the exponent of the modular kernel. The atom
+  hypothesis in this lemma is explicit.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

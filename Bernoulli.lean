@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.GridRecursion
+public import Bernoulli.MomentChain

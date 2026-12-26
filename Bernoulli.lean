@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ColumnPrice
+public import Bernoulli.InvertibleStep

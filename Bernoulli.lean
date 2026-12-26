@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.RowTests
+public import Bernoulli.SparseGridCost

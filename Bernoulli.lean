@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.EdgeTail
+public import Bernoulli.LargeContribution

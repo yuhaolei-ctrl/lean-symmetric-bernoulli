@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.AllTrips
+public import Bernoulli.CapacitySum

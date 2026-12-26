@@ -275,6 +275,11 @@ singular matrices with no such pair.
   [ProfileStep](Bernoulli/ProfileStep.lean) proves a one-border inequality
   at every modulus. It tests a single vector selected before the new
   row is exposed and charges twice the logarithm of a divisor.
+- [ProfileIndex](Bernoulli/ProfileIndex.lean) links the modular kernel
+  to the integer cokernel and the optimal cyclic index.
+  [CornerTail](Bernoulli/CornerTail.lean) proves a simultaneous bound over
+  all moduli by finding a principal block whose entries are forced
+  when the kernel projects onto the corresponding coordinates.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

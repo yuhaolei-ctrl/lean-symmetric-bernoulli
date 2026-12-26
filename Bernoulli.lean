@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ProfileStep
+public import Bernoulli.CornerTail

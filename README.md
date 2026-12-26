@@ -319,6 +319,7 @@ singular matrices with no such pair.
 - [InverseCluster](Bernoulli/InverseCluster.lean) includes both the original short solutions and all solutions of norm at most the dimension. The projection argument and the estimates for the enlarged branch count use the same constants.
 - [RareDeletion](Bernoulli/RareDeletion.lean) bounds the contribution of light completions on any sufficiently rare set of cores. [EligiblePairs](Bernoulli/EligiblePairs.lean) removes the pass condition. For every fixed budget at least 64, [ReadyLimit](Bernoulli/ReadyLimit.lean) proves that the probability of a qualified light completion at a fixed ordered triple is $o(N^2 2^{-N})$ in bit-matrix dimension $N=n+3$.
 - [TripleAverage](Bernoulli/TripleAverage.lean) counts ordered witnesses with multiplicity. [TripleReduction](Bernoulli/TripleReduction.lean) proves the desired asymptotic conditional on an eventual covering property with fixed positive density. The covering property remains to be proved.
+- [ShortInterval](Bernoulli/ShortInterval.lean) derives a concentration inequality for a Rademacher sum by testing with a clipped linear function. [TwoIntervals](Bernoulli/TwoIntervals.lean) handles a pair of intervals away from the coordinate axes. [RowTests](Bernoulli/RowTests.lean) multiplies the bounds across independent cross-block rows of a symmetric matrix.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

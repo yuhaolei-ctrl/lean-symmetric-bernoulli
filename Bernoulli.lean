@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.TripleReduction
+public import Bernoulli.RowTests

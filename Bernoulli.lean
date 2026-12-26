@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.MaximalCount
+public import Bernoulli.ShiftedGood

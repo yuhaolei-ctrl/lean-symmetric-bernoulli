@@ -79,6 +79,7 @@ theorem bounded_branch {A : Sample (Unit ⊕ Fin m)} (hc : corank A = 1)
     nlinarith only [(abs_le.mp hu).1,(abs_le.mp hu).2]
   refine ⟨hb,?_,?_⟩
   · have he : energy y ≤ m := by simpa [energy] using sum_le_sum hh
+    left
     rw [Short,Fintype.card_fin]
     change 1 + energy y ≤ _
     linarith only [he,Nat.cast_nonneg (α := ℝ) m]

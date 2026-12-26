@@ -44,7 +44,7 @@ theorem amplified_pair {x y : Fin n → Bool} {v : Fin n → ℝ}
   exact h1.trans ((mul_le_mul_of_nonneg_right h2 (sq_nonneg _)).trans_eq (mul_comm _ _))
 
 theorem amplified_cluster [Finite J] [Nonempty J] {x : J → Fin n → Bool}
-    (hB : ¬BitSingular B) (hg : ¬AmplifiedFailure l u B) (hx : ∀ i, Short B (x i))
+    (hB : ¬BitSingular B) (hg : ¬AmplifiedFailure l u B) (hx : ∀ i, Within B (x i))
     (hr : 2 * (n:ℝ) ≤ totalLog J * 2^u) :
     ∃ S : Set J, S.Nonempty ∧ totalLog J ≤ 2 * sizeLog S ∧
       (n:ℝ) ≤ sizeLog S * 2^u ∧

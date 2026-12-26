@@ -45,10 +45,14 @@ theorem near_image (hB : ¬BitSingular B) {x y : Fin n → Bool} {z : Fin n → 
   exact le_trans (mul_nonpos_of_nonpos_of_nonneg (not_le.mp h).le (energy_nonneg _))
     (by positivity)
 
+/-- Includes the weighted truncation and all solutions of norm at most the dimension. -/
+def Within {I : Type} [Fintype I] [DecidableEq I] (D : Sample I) (y : I → Bool) :=
+  Short D y ∨ energy (solveCol D y) ≤ (Fintype.card I:ℝ)^2
+
 variable {J : Type} [Finite J] [Nonempty J] {x : J → Fin n → Bool}
 
 theorem inverse_cluster (hn : 0 < n) (hB : ¬BitSingular B) (h : ¬ManySmall T r B) (ht : T ≤ (n:ℝ)^2)
-    (hx : ∀ i, Short B (x i)) :
+    (hx : ∀ i, Within B (x i)) :
     ∃ S : Set J, S.Nonempty ∧
       totalLog J ≤ sizeLog S + r * Real.log (2*((2*n^2+1:ℕ):ℝ)+1) ∧
       ∀ i ∈ S, ∀ j ∈ S, T * energy (solveCol B (x i) - solveCol B (x j)) ≤ 22*n := by
@@ -59,10 +63,12 @@ theorem inverse_cluster (hn : 0 < n) (hB : ¬BitSingular B) (h : ¬ManySmall T r
   have hb : ∀ i j, |f i j| ≤ ((2*n^2+1:ℕ):ℤ) := by
     intro i
     apply code_box hQ
-    have hh := hx i
-    rw [Short,Fintype.card_fin] at hh
-    have ht : (1:ℝ) ≤ n := by exact_mod_cast hn
-    linarith only [hh,ht]
+    rcases hx i with hh|hh
+    · rw [Short,Fintype.card_fin] at hh
+      have ht : (1:ℝ) ≤ n := by exact_mod_cast hn
+      nlinarith only [hh,ht]
+    rw [Fintype.card_fin] at hh
+    linarith only [hh,sq_nonneg (n:ℝ)]
   have h1 := basic_choices f hb
   rw [Fintype.card_fin] at h1
   have hm := U.finrank_le

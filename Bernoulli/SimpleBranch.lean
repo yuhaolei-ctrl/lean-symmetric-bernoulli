@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
-# Short columns with integral quadratic value
+# Columns of bounded norm with integral quadratic value
 
 An elementary first bound on the logarithm of the number of columns
 in terms of the index left by a single cyclic generator.
@@ -20,7 +20,7 @@ open Matrix Finset Submodule Parity Bulk
 variable {I J : Type} [Fintype I] [DecidableEq I] {n l u : ℕ}
 
 def Branch (B : Sample I) (x : I → Bool) : Prop :=
-  ¬BitSingular B ∧ Short B x ∧ Whole (quad B x)
+  ¬BitSingular B ∧ Within B x ∧ Whole (quad B x)
 
 noncomputable def branchCount (B : Sample I) := Nat.card {x // Branch B x}
 
@@ -32,7 +32,7 @@ theorem shortCols_le_branches (B : Sample I) : shortCols B ≤ branchCount B := 
   · by_cases hs : Short B x
     · obtain ⟨a,he⟩ := ha.2.2
       have hw : Whole (quad B x) := by rw [← he]; cases a <;> simp [bit,Whole]
-      have hb : Branch B x := ⟨ha.1,hs,hw⟩
+      have hb : Branch B x := ⟨ha.1,Or.inl hs,hw⟩
       rw [ind_of_true ha,ind_of_true hb,ind_of_true hs,mul_one,one_mul]
       exact colWeight_le_one _ _
     rw [ind_of_false hs,mul_zero]
@@ -81,7 +81,8 @@ theorem simple_branch {B : Sample (Fin n)}
     have hx : colVec x = 0 := by ext i; simp [colVec,x,bit]
     have hq : solveCol B x = 0 := by rw [solveCol,hx,mulVec_zero]
     refine ⟨⟨x,hB,?_,?_⟩⟩
-    · rw [Short,hq]
+    · left
+      rw [Short,hq]
       simp only [energy,Pi.zero_apply,zero_pow (by decide : (2:ℕ) ≠ 0),
         sum_const_zero,add_zero]
       linarith only [Nat.cast_nonneg (α := ℝ) (Fintype.card (Fin n))]

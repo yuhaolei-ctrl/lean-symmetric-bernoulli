@@ -32,7 +32,8 @@ theorem branch_bound (w : Window n l u) :
     have hx : colVec x = 0 := by ext i; simp [colVec,x,bit]
     have hq : solveCol B x = 0 := by rw [solveCol,hx,mulVec_zero]
     refine ⟨⟨x,hB,?_,?_⟩⟩
-    · rw [Short,hq]
+    · left
+      rw [Short,hq]
       simp only [energy,Pi.zero_apply,zero_pow (by decide : (2:ℕ) ≠ 0),
         sum_const_zero,add_zero]
       linarith only [Nat.cast_nonneg (α := ℝ) (Fintype.card (Fin n))]

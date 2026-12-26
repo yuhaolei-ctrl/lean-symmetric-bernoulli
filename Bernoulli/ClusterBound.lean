@@ -38,7 +38,7 @@ theorem geometry_tail (w : Window n l u) :
 
 theorem cluster_bound (w : Window n l u) (hB : ¬BitSingular B)
     (hg : ¬GeometryFailure l u B) (hi : Function.Injective x)
-    (hx : ∀ i, Short B (x i)) (hm : IntegralDifferences B x) :
+    (hx : ∀ i, Within B (x i)) (hm : IntegralDifferences B x) :
     totalLog J * 2^u < 2 * n := by
   classical
   by_contra! h

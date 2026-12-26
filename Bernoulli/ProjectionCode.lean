@@ -20,16 +20,15 @@ variable {I D : Type} [Fintype I] [Fintype D] [DecidableEq D]
 noncomputable def code (Q : Matrix I D ℝ) (n : ℕ) (x : I → ℝ) (i : D) : ℤ :=
   ⌊(n:ℝ) * (Qᵀ *ᵥ x) i⌋
 
-theorem code_box (hQ : Qᵀ * Q = 1) {x : I → ℝ} (hx : energy x ≤ 3*n) (i : D) :
+theorem code_box (hQ : Qᵀ * Q = 1) {x : I → ℝ} (hx : energy x ≤ 4*(n:ℝ)^2) (i : D) :
     |code Q n x i| ≤ ((2*n^2+1:ℕ):ℤ) := by
-  have h1 : ((Qᵀ *ᵥ x) i)^2 ≤ 3*n :=
+  have h1 : ((Qᵀ *ᵥ x) i)^2 ≤ 4*(n:ℝ)^2 :=
     le_trans (single_le_sum (f := fun j => ((Qᵀ *ᵥ x) j)^2)
       (fun j _ => sq_nonneg _) (mem_univ i)) ((projected_energy hQ x).trans hx)
-  have h2 : (n:ℝ) ≤ (n:ℝ)^2 := by exact_mod_cast (by nlinarith : n ≤ n^2)
   have h3 : |(Qᵀ *ᵥ x) i| ≤ 2*n := by
     apply le_of_sq_le_sq _ (by positivity)
     rw [sq_abs]
-    linarith only [h1,h2,Nat.cast_nonneg (α := ℝ) n]
+    linarith only [h1]
   have h4 := mul_le_mul_of_nonneg_left (abs_le.mp h3).1 (Nat.cast_nonneg (α := ℝ) n)
   have h5 := mul_le_mul_of_nonneg_left (abs_le.mp h3).2 (Nat.cast_nonneg (α := ℝ) n)
   have ht : |(code Q n x i:ℝ)| ≤ 2*(n:ℝ)^2+1 := by

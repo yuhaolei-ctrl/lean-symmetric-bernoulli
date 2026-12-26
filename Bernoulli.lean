@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.InvertibleStep
+public import Bernoulli.TwoSteps

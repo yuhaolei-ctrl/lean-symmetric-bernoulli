@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.LargeContribution
+public import Bernoulli.OperatorTail

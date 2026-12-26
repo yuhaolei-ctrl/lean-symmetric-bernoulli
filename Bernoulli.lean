@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.SourceMean
+public import Bernoulli.PlaneSize

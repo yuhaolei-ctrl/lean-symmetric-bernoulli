@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.TwoSteps
+public import Bernoulli.SourceMean

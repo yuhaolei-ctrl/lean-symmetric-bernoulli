@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.CornerTail
+public import Bernoulli.Middle

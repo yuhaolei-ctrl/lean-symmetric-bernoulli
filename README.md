@@ -280,6 +280,14 @@ singular matrices with no such pair.
   [CornerTail](Bernoulli/CornerTail.lean) proves a simultaneous bound over
   all moduli by finding a principal block whose entries are forced
   when the kernel projects onto the corresponding coordinates.
+- [DivisorPrice](Bernoulli/DivisorPrice.lean) and [SliceTest](Bernoulli/SliceTest.lean)
+  count the possible divisors of a single query.
+  [UniformMoment](Bernoulli/UniformMoment.lean) bounds a truncated exponential
+  moment of the first profile uniformly over positive moduli.
+  [Middle](Bernoulli/Middle.lean) controls the sixteenth moment of the number
+  of short integral columns restricted to
+  $2n/2^u\le \log F\le n/10^{320}$, where $u$ is any fixed positive multiple
+  of the binary length of the binary length of $n$.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

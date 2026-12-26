@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.PrimeMass
+public import Bernoulli.MaximalCount

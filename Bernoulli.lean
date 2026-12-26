@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.CubeTail
+public import Bernoulli.EdgeTail

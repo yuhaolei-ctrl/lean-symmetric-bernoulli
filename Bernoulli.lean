@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ShiftedGood
+public import Bernoulli.DatumTail

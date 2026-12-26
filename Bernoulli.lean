@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.RegularTail
+public import Bernoulli.GridRecursion

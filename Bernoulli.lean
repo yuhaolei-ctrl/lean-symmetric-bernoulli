@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.DatumTail
+public import Bernoulli.SchurPair

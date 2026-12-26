@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.AssembleScreen
+public import Bernoulli.CubeTail

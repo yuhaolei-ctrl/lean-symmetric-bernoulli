@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.PlaneSize
+public import Bernoulli.AllTrips

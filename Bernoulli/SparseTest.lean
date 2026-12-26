@@ -24,27 +24,42 @@ variable {M L D H : ℕ}
 open Filter Transfer Bernoulli.Frame
 variable {A : Sample I} {B : Sample (Fin n)} {R S : Finset (Fin n)}
 
+def Compatible (y : I → ℝ) (h a b : ℝ) := Apart y h ∨ ((6*h)^2 ≤ energy y ∧ a = b)
+
+theorem compatible_rows (ht : Disjoint T U) (hh : 0 < h) (hx : keep U x = x)
+    (he : Compatible x h a b) :
+    prob (Matches T x (Bands a b h)) ≤ (3/4:ℝ)^#T := by
+  rcases he with he|⟨hs,rfl⟩
+  · exact double_rows ht hh hx he a b
+  apply independent_rows ht
+  intro c
+  rw [hx]
+  refine (prob_mono ?_).trans ((single_half hh hs (a-c)).trans (by norm_num))
+  intro s hf
+  rw [Near,show traceSum x s-(a-c) = c+traceSum x s-a by ring]
+  exact hf.elim id id
+
 def SparseTest (M : ℕ) (h : ℝ) (R S : Finset (Fin n)) (B : Sample (Fin n)) :=
-  ∃ y ∈ supported R M, Apart y h ∧ ∃ a ∈ grid n M, ∃ b ∈ grid n M,
-    Matches (S ∪ R)ᶜ y (Bands a b h) B
+  ∃ y ∈ supported R M, ∃ a ∈ grid n M, ∃ b ∈ grid n M,
+    Compatible y h a b ∧ Matches (S ∪ R)ᶜ y (Bands a b h) B
 
 theorem test_estimate (hh : 0 < h) (M : ℕ) (R S : Finset (Fin n)) :
     prob (SparseTest M h R S) ≤
       (#(supported R M):ℝ) * (#(grid n M) * (#(grid n M) * (3/4:ℝ)^#((S ∪ R)ᶜ))) := by
   refine union_finsets (supported R M) (Q := fun y B =>
-    Apart y h ∧ ∃ a ∈ grid n M, ∃ b ∈ grid n M,
-    Matches (S ∪ R)ᶜ y (Bands a b h) B) (fun _ h => h) ?_
+    ∃ a ∈ grid n M, ∃ b ∈ grid n M,
+    Compatible y h a b ∧ Matches (S ∪ R)ᶜ y (Bands a b h) B) (fun _ h => h) ?_
   intro y hy
-  by_cases he : Apart y h
+  refine union_finsets (grid n M) (Q := fun a B =>
+    ∃ b ∈ grid n M, Compatible y h a b ∧ Matches (S ∪ R)ᶜ y (Bands a b h) B) (fun _ h => h) ?_
+  intro a _
+  refine union_finsets (grid n M) (Q := fun b B =>
+    Compatible y h a b ∧ Matches (S ∪ R)ᶜ y (Bands a b h) B) (fun _ h => h) ?_
+  intro b _
+  by_cases he : Compatible y h a b
   · simp only [he,true_and]
-    refine union_finsets (grid n M) (Q := fun a B =>
-      ∃ b ∈ grid n M, Matches (S ∪ R)ᶜ y (Bands a b h) B) (fun _ h => h) ?_
-    intro a _
-    refine union_finsets (grid n M) (Q := fun b => Matches (S ∪ R)ᶜ y (Bands a b h))
-      (fun _ h => h) ?_
-    intro b _
-    exact double_rows (Disjoint.mono_right subset_union_right disjoint_compl_left)
-      hh (fixed_support hy) he a b
+    exact compatible_rows (Disjoint.mono_right subset_union_right disjoint_compl_left)
+      hh (fixed_support hy) he
   simp only [he,false_and,prob_false]
   positivity
 

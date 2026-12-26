@@ -321,6 +321,7 @@ singular matrices with no such pair.
 - [TripleAverage](Bernoulli/TripleAverage.lean) counts ordered witnesses with multiplicity. [TripleReduction](Bernoulli/TripleReduction.lean) proves the desired asymptotic conditional on an eventual covering property with fixed positive density. The covering property remains to be proved.
 - [ShortInterval](Bernoulli/ShortInterval.lean) derives a concentration inequality for a Rademacher sum by testing with a clipped linear function. [TwoIntervals](Bernoulli/TwoIntervals.lean) handles a pair of intervals away from the coordinate axes. [RowTests](Bernoulli/RowTests.lean) multiplies the bounds across independent cross-block rows of a symmetric matrix.
 - [SupportNet](Bernoulli/SupportNet.lean) constructs a net on each coordinate subspace with at most $(4096M)^d$ points at resolution $1/M$ in dimension $d$. [ThinUnion](Bernoulli/ThinUnion.lean) and [SparseGridCost](Bernoulli/SparseGridCost.lean) give the resulting two-interval union bound with separate budgets for sparse supports and exceptional rows.
+- [Typical](Bernoulli/Typical.lean) treats two-valued images away from the coordinate axes. [UnitSpread](Bernoulli/UnitSpread.lean) proves that, outside a negligible event, every unit vector whose image under the bit matrix is supported on at most two positions has positive energy outside every small coordinate set. Both conclusions hold simultaneously over the indicated vectors.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

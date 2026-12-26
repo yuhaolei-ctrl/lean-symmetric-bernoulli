@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.SparseGridCost
+public import Bernoulli.UnitSpread

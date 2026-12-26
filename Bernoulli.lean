@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.ArcTail
+public import Bernoulli.RegularTail

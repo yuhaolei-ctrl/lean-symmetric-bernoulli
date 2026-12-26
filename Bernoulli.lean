@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.FamilyReduction
+public import Bernoulli.RmsGaps

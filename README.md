@@ -293,6 +293,7 @@ singular matrices with no such pair.
   a lower bound on the exponent of the modular kernel. The atom
   hypothesis in this lemma is explicit.
 - [FiberPlane](Bernoulli/FiberPlane.lean), [PlaneRows](Bernoulli/PlaneRows.lean), [OrderHeight](Bernoulli/OrderHeight.lean) and [ApartSize](Bernoulli/ApartSize.lean) recover a lattice from a short list of ternary differences. In a large-order modular null vector with a large binary atom, every bounded nonzero multiple admits many subset sums separated even modulo images of bounded lattice vectors.
+- [CommonMask](Bernoulli/CommonMask.lean), [TestWeight](Bernoulli/TestWeight.lean), [WeightPeak](Bernoulli/WeightPeak.lean) and [AssembleScreen](Bernoulli/AssembleScreen.lean) construct a tuple of modular null vectors with small phases on a fixed family of independent rows. Every bounded nonzero integer combination has an exponentially small binary Fourier transform on a common small set of coordinates.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

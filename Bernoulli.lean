@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.UnitSpread
+public import Bernoulli.NoGaps

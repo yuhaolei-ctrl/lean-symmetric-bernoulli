@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.RmsGaps
+public import Bernoulli.SurfaceReady

@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.CapacitySum
+public import Bernoulli.RetainedPairs

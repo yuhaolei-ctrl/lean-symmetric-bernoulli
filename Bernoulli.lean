@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.SolutionSpread
+public import Bernoulli.FamilyReduction

@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.RetainedPairs
+public import Bernoulli.ReadyLimit

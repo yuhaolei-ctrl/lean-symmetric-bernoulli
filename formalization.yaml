@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "The leading term of the singularity probability of a symmetric Bernoulli matrix"
+  description: >-
+    Let A be an n by n real symmetric matrix with independent uniform signs on
+    and above the diagonal. The probability that A is singular, divided by
+    n² 2⁻ⁿ, tends to one. The probability that A is singular and no two
+    distinct rows are equal or opposite, divided by the same quantity, tends
+    to zero. Both limits hold along all natural dimensions. The proof reduces
+    the residual event to a symmetric zero-one model. A count of admissible
+    completions at a fixed triple of positions combines with a deterministic
+    lower bound on the number of suitable triples, using mass estimates for
+    inverse columns and a change of pivot.
+  authors: ["Yuhao Lei"]
+  responsible_maintainers: ["Yuhao Lei"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["15B52", "60B20", "05A16"]
+
+sources:
+  - title: "对称随机符号矩阵奇异概率的首项 (The leading term of the singularity probability for symmetric random sign matrices)"
+    type: "other"
+    location: "Private working draft dated December 2026, version 2026-12-25, Section 1, main theorem"
+    relationship: "adapts"
+    note: >-
+      Unpublished research draft from the same project. No public identifier
+      or independent verification of the draft is available. The two Lean
+      statements capture the leading asymptotic and the negligible residual
+      implied by that theorem. Its stronger quantitative remainder is outside
+      the present claims. The Lean proof uses a distinct three-position
+      covering argument and proves the exceptional-set estimates internally.
+  - title: "The sharp exponential rate of singularity for symmetric Bernoulli matrices"
+    type: "paper"
+    authors: ["OpenAI"]
+    location: "https://github.com/openai/math/tree/main/preprints/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026"
+    relationship: "background"
+    note: >-
+      Earlier exponential-rate result for the same model. The approaches to
+      inverse forms and finite-group counting informed this project. Its
+      exponential-rate conclusion alone does not imply the two limits.
+  - title: "The sharp singularity rate for biased symmetric sign matrices"
+    type: "paper"
+    authors: ["OpenAI"]
+    location: "https://github.com/openai/math/tree/main/preprints/The-sharp-singularity-rate-for-biased-symmetric-sign-matrices-October-4-2026"
+    relationship: "background"
+    note: "Related counting methods for symmetric signs. The Lean theorems concern fair signs only."
+  - title: "The singularity probability of a random symmetric matrix is exponentially small"
+    authors: ["Marcelo Campos", "Matthew Jenssen", "Marcus Michelen", "Julian Sahasrabudhe"]
+    type: "paper"
+    id: "arXiv:2105.11384"
+    location: "https://arxiv.org/abs/2105.11384"
+    relationship: "background"
+    note: "An earlier exponential bound. The preliminary bounds needed here have Lean proofs."
+  - title: "On a conjecture of Marton"
+    authors: ["W. T. Gowers", "Ben Green", "Freddie Manners", "Terence Tao"]
+    type: "paper"
+    id: "arXiv:2311.05762"
+    location: "https://arxiv.org/abs/2311.05762"
+    relationship: "background"
+    note: "Polynomial Freiman-Ruzsa in characteristic two is used through the pinned PFR project."
+
+related_formalizations:
+  - id: "https://github.com/teorth/pfr/tree/ebe2d96230b1abb190f74592aace441a0f10fe09"
+    relationship: "builds-on"
+    note: >-
+      Bernoulli/ParityGrowth.lean imports PFR.Main and applies PFR_conjecture
+      to obtain a covering estimate for binary quotients.
+
+status:
+  scope: >-
+    Both limits in Challenge.lean are proved without hypotheses. The
+    proof library has zero placeholders. Challenge contains only the two
+    statement placeholders for Comparator. The dimension-zero denominator
+    is interpreted using Lean's total real division and does not affect the
+    limits. No quantitative rate of convergence is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Bernoulli.symmetric_bernoulli_singularity"
+      file: "Bernoulli/Singularity.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "Bernoulli.symmetric_bernoulli_residual"
+      file: "Bernoulli/Singularity.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  divergences: >-
+    The draft states an O_epsilon(n^(1+epsilon) 2^(-n)) residual bound for
+    every fixed positive epsilon. The formalized residual bound is
+    o(n² 2⁻ⁿ). The two limiting constants are as in the draft. The Lean
+    development replaces parts of the draft, including the final selection
+    of positions, by direct counts and an inverse-column argument. No
+    assertion of mathematical priority or of a subsequent term is made.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean 4.35.0, Lake, Mathlib, PFR and incremental command-line
+        elaboration. Local checks included builds, axiom reports and
+        targeted Lean kernel replay of the final two proof modules.
+      prompting_notes: >-
+        The maintainer specified the random model, target limits and
+        publication plan. The AI contributed to the mathematical argument
+        and draft, designed and wrote the Lean proofs, fixed elaboration
+        errors and prepared documentation and metadata.
+  notes: >-
+    AI involvement was extensive in both mathematics and implementation.
+    The maintainer approved identification and licensing. This disclosure
+    does not imply human line-by-line verification.
+
+review:
+  status: "unchecked"
+  notes: >-
+    Local mechanical checks by the producing agent are described in the
+    README. There is no claim of a separate human or external review.

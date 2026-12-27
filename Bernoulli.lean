@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.TriangleWorks
+public import Bernoulli.DenseSeed

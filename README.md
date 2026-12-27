@@ -328,6 +328,7 @@ singular matrices with no such pair.
 - [PivotMetric](Bernoulli/PivotMetric.lean) represents all normalized inverse entries by a single symmetric table. [LocalColumns](Bernoulli/LocalColumns.lean) and [RmsGaps](Bernoulli/RmsGaps.lean) transfer the energy bound to differences of normalized columns extended by zero at the deleted index.
 - [SurfaceInverse](Bernoulli/SurfaceInverse.lean) proves the ordinary block is invertible using three vectors corrected off the exposed positions. [ReducedPoints](Bernoulli/ReducedPoints.lean) identifies the residuals with entries of the reduced matrix. [SurfaceReady](Bernoulli/SurfaceReady.lean) gives a sufficient criterion for the completion counted earlier.
 - [TriangleRule](Bernoulli/TriangleRule.lean) gives an explicit test using the determinant and two adjugate combinations. [ThreeRatios](Bernoulli/ThreeRatios.lean) clears a common determinant from the residual estimates, and [TriangleWorks](Bernoulli/TriangleWorks.lean) proves that each passing triple contributes to the score.
+- [QuietPivot](Bernoulli/QuietPivot.lean) bounds exceptional degrees under a small score hypothesis. [SharpLink](Bernoulli/SharpLink.lean) and [PeakColumn](Bernoulli/PeakColumn.lean) compare typical entries with the maximum edge. [DenseSeed](Bernoulli/DenseSeed.lean) extracts a large set where every vertex has very few small incident edges.
 
 [Challenge](Challenge.lean) contains the statement-only copies of the
 declared results. Its intentional holes are separate from the proofs.

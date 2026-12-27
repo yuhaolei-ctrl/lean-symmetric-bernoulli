@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.DenseSeed
+public import Bernoulli.SignedSites

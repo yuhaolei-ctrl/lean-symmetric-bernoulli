@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.CoarseFit
+public import Bernoulli.PatchTriangle

@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.SignedSites
+public import Bernoulli.CoarseFit

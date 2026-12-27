@@ -2,22 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Bernoulli.repeated_asymptotic",
-    "Bernoulli.singular_lower",
-    "Bernoulli.main_iff_littleO",
-    "Bernoulli.singular_bit_prob",
-    "Bernoulli.residual_bit_prob",
-    "Bernoulli.corank_recursion",
-    "Bernoulli.main_iff_simple",
-    "Bernoulli.simple_weighted_formula",
-    "Bernoulli.main_iff_weighted",
-    "Bernoulli.weightedAvg_le_twice_short",
-    "Bernoulli.main_iff_short",
-    "Bernoulli.sparse_exp",
-    "Bernoulli.main_iff_fresh",
-    "Bernoulli.low_kernel_linear",
-    "Bernoulli.main_iff_deep",
-    "Bernoulli.singular_exponential"
+    "Bernoulli.symmetric_bernoulli_singularity",
+    "Bernoulli.symmetric_bernoulli_residual"
   ],
   "definition_names": [],
   "permitted_axioms": [

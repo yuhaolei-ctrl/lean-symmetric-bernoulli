@@ -1,20 +1,112 @@
 # Singularity of a random symmetric Bernoulli matrix
 
-**Research in progress.** The asymptotic formula below is the target of the
-formalization. The proved upper bound is exponential. The matching
-leading term is still open in this development.
+Let $A_n$ be an $n$ by $n$ real symmetric matrix. Independently at each position on and
+above the diagonal, choose $+1$ or $-1$ with equal probability. Write $D_n$ for the
+event that two distinct rows are equal or opposite. This Lean 4 project proves
 
-Let $A_n$ be a real symmetric matrix. The entries on and above its diagonal
-are independent uniform signs. The goal is to prove
+$$\lim_{n\to\infty}\frac{\Pr(\det A_n=0)}{n^2 2^{-n}}=1,\qquad
+\lim_{n\to\infty}\frac{\Pr(\det A_n=0,\ D_n^c)}{n^2 2^{-n}}=0.$$
 
-$$\lim_{n\to\infty}\frac{\Pr(\det A_n = 0)}{n^2 2^{-n}}=1.$$
+Both limits run over all natural dimensions. They have no additional hypotheses.
+In dimension zero the normalizing denominator vanishes and Lean's real division
+returns zero. This single value has no effect on either limit.
 
-We use one bit per unordered pair with repetition, the uniform counting
-measure, and the determinant over the reals. A repeated pair means equal
-or opposite rows. The main difficulty is to control the contribution from
-singular matrices with no such pair.
+| Statement | Declaration in the namespace `Bernoulli` |
+| --- | --- |
+| Leading term for all singular samples | `symmetric_bernoulli_singularity` |
+| Negligible contribution without a repeated pair | `symmetric_bernoulli_residual` |
 
-## Development
+The [statements](Challenge.lean) use Mathlib directly. A sample is a function
+`Sym2 (Fin n) → Bool`. Unordered pairs with repetition give exactly one bit
+for each independent entry. Each probability is the cardinality of the event
+divided by the cardinality of this entire sample space. The [proofs](Bernoulli/Singularity.lean)
+specialize an internal probability model to these explicit counting ratios.
+
+## Proof guide
+
+1. A prescribed signed pair of rows agrees with probability $2^{-n}$,
+   including the two constraints on its principal block. The union of these
+   events has probability $n(n-1)2^{-n}+O(n^4 4^{-n})$. This gives the lower
+   bound and reduces the upper bound to the second limit.
+2. Switch signs using the first row and take a Schur complement. The residual
+   event becomes singularity of a symmetric zero-one matrix one dimension
+   smaller with no zero or repeated rows. A bordering argument reduces the
+   asymptotic problem to corank one. Deleting a nonzero kernel coordinate
+   then leaves an invertible principal block.
+3. For a fixed ordered triple, [ReadyLimit](Bernoulli/ReadyLimit.lean)
+   bounds the probability of a light completion satisfying the qualification
+   tests. Its inputs include estimates for exceptional cores, counts of
+   admissible columns organized by integral lattices, and a change of two
+   basis vectors with bounded reverse multiplicity.
+4. [TripleReduction](Bernoulli/TripleReduction.lean) averages over triples.
+   It suffices to find a positive fraction of qualifying triples in every
+   remaining corank-one sample, outside a controlled exceptional event.
+   [FamilyReduction](Bernoulli/FamilyReduction.lean) obtains many regular
+   coordinates and a uniform lower bound on the mass of linear combinations
+   of two inverse columns on dense coordinate sets.
+5. [TripleCount](Bernoulli/TripleCount.lean) proves this deterministic
+   covering assertion. If too few triples pass, most pairs at a suitable
+   pivot fail a two-by-two determinant test. Normalize the columns by the
+   square roots of their diagonal magnitudes. On a large subset the relative
+   sign is nearly constant across pairs. A positive sign forces contraction
+   at a pair of maximal distance. For a negative sign, changing the pivot
+   gives a determinant close to $4abc(a+b+c)$ for three positive magnitudes.
+   Its error and the upper bound from failure together contradict the lower
+   bound for this expression.
+
+## Build and audit
+
+The project pins Lean and Mathlib v4.35.0. The proof also imports the
+[PFR formalization](https://github.com/teorth/pfr/tree/ebe2d96230b1abb190f74592aace441a0f10fe09).
+The [manifest](lake-manifest.json) records the dependency revisions.
+
+```sh
+lake exe cache get
+lake build
+```
+
+[Challenge](Challenge.lean) has two intentional statement placeholders.
+[Solution](Solution.lean) imports the proof library independently.
+The [Comparator configuration](comparator.json) selects both displayed
+theorems. Their Lean axiom reports contain only `propext`, `Classical.choice`
+and `Quot.sound`. To inspect them, run Lean on the following file in the
+Lake environment after building.
+
+```lean
+import Solution
+#print axioms Bernoulli.symmetric_bernoulli_singularity
+#print axioms Bernoulli.symmetric_bernoulli_residual
+```
+
+## Scope and provenance
+
+Yuhao Lei ([@yuhaolei-ctrl](https://github.com/yuhaolei-ctrl)) is the responsible
+maintainer. OpenAI Codex contributed substantial mathematical reasoning,
+designed and wrote the Lean development, ran checks and prepared documentation.
+The project does not claim independent human review or priority.
+
+The starting point was a private December 2026 working manuscript,
+*对称随机符号矩阵奇异概率的首项* (The leading term of the singularity
+probability for symmetric random sign matrices). It states a stronger
+$O_\varepsilon(n^{1+\varepsilon}2^{-n})$ remainder for each fixed
+$\varepsilon>0$. The formalization establishes the two limits above. It
+develops its own estimates for exceptional sets and a deterministic
+three-position argument. The stronger rate in the draft and a second
+exponential term for the full singularity probability remain outside
+these claims.
+
+The [fair](https://github.com/openai/math/tree/main/preprints/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026)
+and [biased](https://github.com/openai/math/tree/main/preprints/The-sharp-singularity-rate-for-biased-symmetric-sign-matrices-October-4-2026)
+symmetric sign preprints by OpenAI provide background on inverse forms,
+finite groups and the exponential-rate problem. All estimates used here
+are derived within the pinned Lean environment.
+
+Licensed under [Apache-2.0](LICENSE).
+
+## Detailed development map
+
+<details>
+<summary>Expand the module-by-module guide</summary>
 
 - [Model](Bernoulli/Model.lean) defines the sample, matrix, events, and normalization.
 - [Sample](Bernoulli/Sample.lean) proves the sample size and the bijection
@@ -318,7 +410,7 @@ singular matrices with no such pair.
 - [CompletionCluster](Bernoulli/CompletionCluster.lean) embeds the qualified columns associated with a single source lattice in one family. [RetainedPairs](Bernoulli/RetainedPairs.lean) turns the capacity sum into an explicit probability bound for a passing frame with a qualified last row.
 - [InverseCluster](Bernoulli/InverseCluster.lean) includes both the original short solutions and all solutions of norm at most the dimension. The projection argument and the estimates for the enlarged branch count use the same constants.
 - [RareDeletion](Bernoulli/RareDeletion.lean) bounds the contribution of light completions on any sufficiently rare set of cores. [EligiblePairs](Bernoulli/EligiblePairs.lean) removes the pass condition. For every fixed budget at least 64, [ReadyLimit](Bernoulli/ReadyLimit.lean) proves that the probability of a qualified light completion at a fixed ordered triple is $o(N^2 2^{-N})$ in bit-matrix dimension $N=n+3$.
-- [TripleAverage](Bernoulli/TripleAverage.lean) counts ordered witnesses with multiplicity. [TripleReduction](Bernoulli/TripleReduction.lean) proves the desired asymptotic conditional on an eventual covering property with fixed positive density. The covering property remains to be proved.
+- [TripleAverage](Bernoulli/TripleAverage.lean) counts ordered witnesses with multiplicity. [TripleReduction](Bernoulli/TripleReduction.lean) proves the desired asymptotic conditional on an eventual covering property with fixed positive density. [TripleCount](Bernoulli/TripleCount.lean) supplies the remaining deterministic estimate via [FamilyReduction](Bernoulli/FamilyReduction.lean).
 - [ShortInterval](Bernoulli/ShortInterval.lean) derives a concentration inequality for a Rademacher sum by testing with a clipped linear function. [TwoIntervals](Bernoulli/TwoIntervals.lean) handles a pair of intervals away from the coordinate axes. [RowTests](Bernoulli/RowTests.lean) multiplies the bounds across independent cross-block rows of a symmetric matrix.
 - [SupportNet](Bernoulli/SupportNet.lean) constructs a net on each coordinate subspace with at most $(4096M)^d$ points at resolution $1/M$ in dimension $d$. [ThinUnion](Bernoulli/ThinUnion.lean) and [SparseGridCost](Bernoulli/SparseGridCost.lean) give the resulting two-interval union bound with separate budgets for sparse supports and exceptional rows.
 - [Typical](Bernoulli/Typical.lean) treats two-valued images away from the coordinate axes. [UnitSpread](Bernoulli/UnitSpread.lean) proves that, outside a negligible event, every unit vector whose image under the bit matrix is supported on at most two positions has positive energy outside every small coordinate set. Both conclusions hold simultaneously over the indicated vectors.
@@ -332,22 +424,6 @@ singular matrices with no such pair.
 - [ColumnAnchor](Bernoulli/ColumnAnchor.lean) and [SeedPivot](Bernoulli/SeedPivot.lean) give a dense graph of failed triples at a common column scale. [LargeDiagonal](Bernoulli/LargeDiagonal.lean) and [DiagonalFloor](Bernoulli/DiagonalFloor.lean) control both ends of the diagonal range. [SignedSites](Bernoulli/SignedSites.lean) restricts to one sign.
 - [EdgeTone](Bernoulli/EdgeTone.lean) factors a corner determinant using the relative sign of its off-diagonal entry. [RayIdentity](Bernoulli/RayIdentity.lean) rewrites the adjugate columns. [RelativeFit](Bernoulli/RelativeFit.lean) and [RayEntry](Bernoulli/RayEntry.lean) bound the error by the actual distance between normalized columns.
 - [RelativeSign](Bernoulli/RelativeSign.lean) and [OppositeTones](Bernoulli/OppositeTones.lean) control sign differences on common neighbors. [SingleTone](Bernoulli/SingleTone.lean) selects an almost monochromatic set, [PositivePatch](Bernoulli/PositivePatch.lean) excludes the positive sign by a diameter argument, and [PatchTriangle](Bernoulli/PatchTriangle.lean) finds a second failed test.
+- [MovedPivot](Bernoulli/MovedPivot.lean) bounds the new determinant. [IdealEdges](Bernoulli/IdealEdges.lean) and [AreaFloor](Bernoulli/AreaFloor.lean) control its perturbation and exclude the negative sign. [TripleCount](Bernoulli/TripleCount.lean) establishes the density bound and [Singularity](Bernoulli/Singularity.lean) concludes both limits.
 
-[Challenge](Challenge.lean) contains the statement-only copies of the
-declared results. Its intentional holes are separate from the proofs.
-[Solution](Solution.lean) imports the proof library and does not import
-Challenge. The current [comparison list](comparator.json) covers only
-proved results and does not claim the full target.
-
-The project pins Lean and Mathlib v4.35.0. For a fresh checkout run
-`lake exe cache get` and `lake build`.
-
-## Provenance
-
-Responsible maintainer: Yuhao Lei ([@yuhaolei-ctrl](https://github.com/yuhaolei-ctrl)).
-The mathematical development draws on a working manuscript about the leading
-term for symmetric random sign matrices. OpenAI Codex contributed to the
-mathematical reasoning, Lean code, testing, and documentation. This is a
-working formalization. A completed Palomar review has not been claimed.
-
-Licensed under [Apache-2.0](LICENSE).
+</details>

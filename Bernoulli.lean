@@ -1,3 +1,3 @@
 module
 
-public import Bernoulli.PatchTriangle
+public import Bernoulli.Singularity
